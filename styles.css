@@ -20,6 +20,7 @@ body {
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 /* --- Layout --- */
@@ -31,14 +32,25 @@ body {
 
 /* --- Header --- */
 .site-header {
-  margin-bottom: 4rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1.5rem 1.5rem;
+  background: rgba(5, 8, 18, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
 }
 .site-header nav {
   display: flex;
   gap: 1.5rem;
+  max-width: 720px;
+  margin: 0 auto;
 }
 .site-header a {
-  color: var(--text-muted);
+  color: rgba(232, 228, 223, 0.9);
   text-decoration: none;
   font-weight: 500;
   font-size: 0.95rem;
@@ -50,7 +62,153 @@ body {
 
 /* --- Hero --- */
 .hero {
+  position: relative;
+  min-height: 100vh;
+  margin-top: -2rem;
   margin-bottom: 5rem;
+  margin-left: calc(50% - 50vw);
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Sky canvas */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, #0a0a1a 0%, #12122a 18%, #1a1a3e 35%, #0d0d28 55%, #080818 78%, #050510 100%);
+  background-size: 200% 200%;
+  animation: skyShift 100s ease-in-out infinite;
+  overflow: hidden;
+}
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 240px;
+  background: linear-gradient(to top, var(--bg) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Stars */
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.star {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  width: 2px;
+  height: 2px;
+}
+.star.small { width: 1px; height: 1px; opacity: 0.85; }
+.star.large { width: 3px; height: 3px; }
+.star.twinkle { animation: twinkle 3s ease-in-out infinite; }
+.star.twinkle:nth-child(odd) { animation-delay: 0.5s; }
+.star.twinkle:nth-child(3n) { animation-delay: 1.2s; }
+.star:nth-child(1) { top: 6%; left: 8%; }
+.star:nth-child(2) { top: 12%; left: 88%; }
+.star:nth-child(3) { top: 18%; left: 14%; }
+.star:nth-child(4) { top: 24%; left: 72%; }
+.star:nth-child(5) { top: 9%; left: 52%; }
+.star:nth-child(6) { top: 32%; left: 6%; }
+.star:nth-child(7) { top: 14%; left: 38%; }
+.star:nth-child(8) { top: 28%; left: 94%; }
+.star:nth-child(9) { top: 38%; left: 22%; }
+.star:nth-child(10) { top: 5%; left: 64%; }
+.star:nth-child(11) { top: 42%; left: 78%; }
+.star:nth-child(12) { top: 22%; left: 46%; }
+.star:nth-child(13) { top: 48%; left: 12%; }
+.star:nth-child(14) { top: 35%; left: 56%; }
+.star:nth-child(15) { top: 52%; left: 88%; }
+.star:nth-child(16) { top: 8%; left: 28%; }
+.star:nth-child(17) { top: 44%; left: 62%; }
+.star:nth-child(18) { top: 58%; left: 34%; }
+.star:nth-child(19) { top: 16%; left: 82%; }
+.star:nth-child(20) { top: 62%; left: 4%; }
+
+/* Moon */
+.moon {
+  position: absolute;
+  top: 11%;
+  right: 14%;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 32%, #fffef9, #f5f0e6 35%, #e8e2d4 60%, #d4ccbc 100%);
+  box-shadow:
+    0 0 50px 18px rgba(255, 252, 240, 0.35),
+    0 0 100px 35px rgba(255, 250, 235, 0.18),
+    inset -8px -8px 16px rgba(0, 0, 0, 0.08),
+    inset 4px 4px 12px rgba(255, 255, 255, 0.15);
+}
+
+/* Clouds */
+.cloud {
+  position: absolute;
+  left: 0;
+  width: 230px;
+  height: 100px;
+  animation: drift 85s linear infinite;
+  will-change: transform;
+}
+.cloud .part {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  filter: blur(20px);
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+}
+.cloud .part:nth-child(1) { width: 90px; height: 55px; top: 10px; left: 0; }
+.cloud .part:nth-child(2) { width: 70px; height: 50px; top: 35px; left: 50px; }
+.cloud .part:nth-child(3) { width: 85px; height: 50px; top: 20px; left: 100px; }
+.cloud .part:nth-child(4) { width: 55px; height: 45px; top: 45px; left: 130px; }
+.cloud .part:nth-child(5) { width: 65px; height: 40px; top: 15px; left: 160px; }
+.cloud-1 { top: 16%; animation-delay: 0s; }
+.cloud-2 { top: 38%; animation-delay: -22s; }
+.cloud-3 { top: 58%; animation-delay: -48s; }
+.cloud-4 { top: 26%; animation-delay: -8s; }
+
+/* Shooting star */
+.shooting-star {
+  position: absolute;
+  top: 12%;
+  right: 18%;
+  width: 3px;
+  height: 3px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.9);
+  animation: shoot 9s ease-in 0s infinite;
+  pointer-events: none;
+}
+.shooting-star::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  width: 56px;
+  height: 2px;
+  margin-top: -1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.85), transparent);
+  transform: rotate(45deg);
+  transform-origin: left center;
+}
+
+/* Hero content */
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
 }
 .hero h1 {
   font-family: 'Instrument Serif', serif;
@@ -58,16 +216,40 @@ body {
   font-weight: 400;
   margin: 0 0 0.5rem;
   color: var(--text);
+  text-shadow: 0 0 50px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 .hero .tagline {
   font-size: 1.25rem;
-  color: var(--text-muted);
+  color: rgba(232, 228, 223, 0.92);
   margin: 0;
+  text-shadow: 0 0 30px rgba(0, 0, 0, 0.5), 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Keyframes */
+@keyframes skyShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+@keyframes drift {
+  0% { transform: translateX(100vw); }
+  100% { transform: translateX(-120vw); }
+}
+@keyframes shoot {
+  0% { transform: translate(0, 0); opacity: 0; }
+  2% { opacity: 1; }
+  14% { transform: translate(-75vw, 78vh); opacity: 1; }
+  16% { opacity: 0; }
+  100% { opacity: 0; }
 }
 
 /* --- Sections --- */
 .section {
   margin-bottom: 4rem;
+  scroll-margin-top: 5rem;
 }
 .section h2 {
   font-family: 'Instrument Serif', serif;
