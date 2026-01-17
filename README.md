@@ -45,6 +45,26 @@ After a minute or two, your site will be live at **https://kashmot2.github.io**.
 
 ---
 
+## 3D World (Explore)
+
+A WebGL/Three.js 3D scene lives in `world/`. It’s inspired by messenger-style spherical worlds.
+
+**Run locally (requires Node/npm):**
+
+```bash
+cd world
+npm install
+npm run dev
+```
+
+Then open **http://localhost:5173**. From the main site, use the **Explore** nav link (points to `world/`).
+
+**Agent workflow:** See `AGENT.md` for Cursor Agent context and `WORKFLOW_PROMPTS.md` for phase-by-phase prompts. Use `./tools/build.sh` and `./tools/dev.sh` from the repo root.
+
+**Production:** Build with `npm run build` in `world/`, then deploy `world/dist/` to your `/world/` path (set Vite `base` to `'/world/'` or your subpath before building).
+
+---
+
 ## Customize
 
 - **Content:** Edit `index.html` (about, projects, contact, links).

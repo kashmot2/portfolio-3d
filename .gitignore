@@ -1,3 +1,7 @@
 .DS_Store
 Thumbs.db
 *.log
+
+# world/ (Vite + Three.js)
+world/node_modules
+world/dist
