@@ -1,0 +1,177 @@
+/* --- Variables --- */
+:root {
+  --bg: #0d0d0d;
+  --text: #e8e4df;
+  --text-muted: #9a958e;
+  --accent: #c9a227;
+  --accent-soft: rgba(201, 162, 39, 0.15);
+  --border: #2a2825;
+  --card-bg: #161514;
+}
+
+/* --- Reset & base --- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Syne', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Layout --- */
+body {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* --- Header --- */
+.site-header {
+  margin-bottom: 4rem;
+}
+.site-header nav {
+  display: flex;
+  gap: 1.5rem;
+}
+.site-header a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+.site-header a:hover {
+  color: var(--accent);
+}
+
+/* --- Hero --- */
+.hero {
+  margin-bottom: 5rem;
+}
+.hero h1 {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 400;
+  margin: 0 0 0.5rem;
+  color: var(--text);
+}
+.hero .tagline {
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* --- Sections --- */
+.section {
+  margin-bottom: 4rem;
+}
+.section h2 {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+.section p {
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+}
+.section p:last-of-type {
+  margin-bottom: 0;
+}
+.section code {
+  font-size: 0.9em;
+  padding: 0.15em 0.4em;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--accent);
+}
+
+/* --- Project grid --- */
+.project-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+.project-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.project-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-soft);
+}
+.project-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  color: var(--text);
+}
+.project-card p {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+}
+.project-card .link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+}
+.project-card .link:hover {
+  text-decoration: underline;
+}
+
+/* --- Contact --- */
+.contact-links {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.contact-links a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+.contact-links a:hover {
+  text-decoration: underline;
+}
+
+/* --- Footer --- */
+.site-footer {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.site-footer p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.site-footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+/* --- Links in body text --- */
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
