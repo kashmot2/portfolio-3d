@@ -36,12 +36,10 @@ git push -u origin main
 ### 3. Turn on GitHub Pages
 
 - Open your repo on GitHub → **Settings** → **Pages** (in the left sidebar).
-- Under **Source**, choose **Deploy from a branch**.
-- **Branch:** `main` (or `master` if you use that).
-- **Folder:** `/ (root)`.
+- Under **Source**, choose **GitHub Actions** (the workflow builds the main site and the 3D world at `/world/`).
 - Click **Save**.
 
-After a minute or two, your site will be live at **https://kashmot2.github.io**.
+After each push to `main`, the workflow builds and deploys. The site is at **https://kashmot2.github.io**; the 3D world is at **https://kashmot2.github.io/world/**.
 
 ---
 
@@ -61,7 +59,7 @@ Then open **http://localhost:5173**. From the main site, use the **Explore** nav
 
 **Agent workflow:** See `AGENT.md` for Cursor Agent context and `WORKFLOW_PROMPTS.md` for phase-by-phase prompts. Use `./tools/build.sh` and `./tools/dev.sh` from the repo root.
 
-**Production:** Build with `npm run build` in `world/`, then deploy `world/dist/` to your `/world/` path (set Vite `base` to `'/world/'` or your subpath before building).
+**Production:** The `Deploy to GitHub Pages` workflow (`.github/workflows/deploy-pages.yml`) builds the world app with `--base /world/` and deploys it with the main site. No manual build needed.
 
 ---
 
