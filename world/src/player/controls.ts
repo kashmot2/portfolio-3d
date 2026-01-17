@@ -7,8 +7,9 @@ import {
 const MOVE_SPEED = 2.5;
 const TURN_SPEED = 1.8;
 const MOUSE_SENSITIVITY = 0.002;
-const CAM_BACK = 3.5;
-const CAM_UP = 1;
+const CAM_BACK = 5.5;
+const CAM_UP = 1.2;
+const LOOK_AHEAD = 2;
 
 export interface Controls {
   update(delta: number): void;
@@ -86,7 +87,8 @@ export function createControls(
         .addScaledVector(forward, -CAM_BACK)
         .addScaledVector(normal, CAM_UP);
       camera.up.copy(normal);
-      camera.lookAt(position);
+      const lookTarget = position.clone().addScaledVector(forward, LOOK_AHEAD);
+      camera.lookAt(lookTarget);
     },
     getPlayerPosition: () => position,
   };

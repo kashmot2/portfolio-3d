@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 export function createCamera(canvas: HTMLCanvasElement): THREE.PerspectiveCamera {
-  const fov = 50;
+  const fov = 70;
   const aspect = canvas.clientWidth / canvas.clientHeight || 1;
   const near = 0.1;
   const far = 1000;
