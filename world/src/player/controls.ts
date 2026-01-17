@@ -7,9 +7,9 @@ import {
 const MOVE_SPEED = 2.5;
 const TURN_SPEED = 1.8;
 const MOUSE_SENSITIVITY = 0.002;
-const CAM_BACK = 5.5;
-const CAM_UP = 1.2;
-const LOOK_AHEAD = 2;
+const CAM_BACK = 25.5;
+const CAM_UP = 4;
+const LOOK_AHEAD = 0.5;
 
 export interface Controls {
   update(delta: number): void;
