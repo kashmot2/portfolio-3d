@@ -69,17 +69,46 @@ export function getTangentBasis(
 ): { normal: THREE.Vector3; forward: THREE.Vector3 } {
   const normal = getNormal(position);
 
+  // Compute east: perpendicular to both world-up and normal
   let east = new THREE.Vector3(0, 1, 0).cross(normal);
-  if (east.lengthSq() < 0.01) {
+  const eastLenSq = east.lengthSq();
+  
+  // If too close to pole (normal ≈ ±Y), use fallback
+  if (eastLenSq < 0.01) {
     east = new THREE.Vector3(1, 0, 0).cross(normal);
+    const fallbackLenSq = east.lengthSq();
+    // If still too small, use another fallback
+    if (fallbackLenSq < 0.01) {
+      east = new THREE.Vector3(0, 0, 1).cross(normal);
+    }
+  }
+  
+  // Normalize east, ensuring it's valid
+  if (east.lengthSq() < 0.0001) {
+    // Last resort: use a fixed east direction
+    east.set(1, 0, 0);
+    if (Math.abs(normal.x) > 0.9) {
+      east.set(0, 0, 1);
+    }
   }
   east.normalize();
 
-  const north = new THREE.Vector3().crossVectors(normal, east);
+  // North is perpendicular to both normal and east
+  const north = new THREE.Vector3().crossVectors(normal, east).normalize();
+  
+  // Compute forward in the tangent plane
   const forward = new THREE.Vector3()
     .addScaledVector(east, Math.cos(yaw))
-    .addScaledVector(north, Math.sin(yaw))
-    .normalize();
+    .addScaledVector(north, Math.sin(yaw));
+  
+  // Ensure forward is valid and normalized
+  const forwardLen = forward.length();
+  if (forwardLen < 0.0001) {
+    // Fallback: use east if forward is degenerate
+    forward.copy(east);
+  } else {
+    forward.normalize();
+  }
 
   return { normal, forward };
 }

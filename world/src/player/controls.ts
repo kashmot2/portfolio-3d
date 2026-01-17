@@ -74,10 +74,22 @@ export function createControls(
       if (keys.w) {
         position.addScaledVector(forward, MOVE_SPEED * delta);
         position.normalize().multiplyScalar(ORBIT_RADIUS);
+        // Prevent getting too close to poles (gimbal lock)
+        const yClamp = 0.85;
+        if (Math.abs(position.y) > ORBIT_RADIUS * yClamp) {
+          position.y = Math.sign(position.y) * ORBIT_RADIUS * yClamp;
+          position.normalize().multiplyScalar(ORBIT_RADIUS);
+        }
       }
       if (keys.s) {
         position.addScaledVector(forward, -MOVE_SPEED * delta);
         position.normalize().multiplyScalar(ORBIT_RADIUS);
+        // Prevent getting too close to poles (gimbal lock)
+        const yClamp = 0.85;
+        if (Math.abs(position.y) > ORBIT_RADIUS * yClamp) {
+          position.y = Math.sign(position.y) * ORBIT_RADIUS * yClamp;
+          position.normalize().multiplyScalar(ORBIT_RADIUS);
+        }
       }
       if (keys.a) yaw -= TURN_SPEED * delta;
       if (keys.d) yaw += TURN_SPEED * delta;
