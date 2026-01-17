@@ -59,6 +59,14 @@ Then open **http://localhost:5173**. From the main site, use the **Explore** nav
 
 **Agent workflow:** See `AGENT.md` for Cursor Agent context and `WORKFLOW_PROMPTS.md` for phase-by-phase prompts. Use `./tools/build.sh` and `./tools/dev.sh` from the repo root.
 
+---
+
+## Blender MCP (prompt → Blender objects)
+
+This repo includes a Cursor MCP config snippet at `tools/cursor-mcp-blender.json` and a launcher at `tools/blender-mcp.sh`.
+
+Setup guide: `context/blender_mcp_setup.md`.
+
 **Production:** The `Deploy to GitHub Pages` workflow (`.github/workflows/deploy-pages.yml`) builds the world app with `--base /world/` and deploys it with the main site. No manual build needed.
 
 ---
