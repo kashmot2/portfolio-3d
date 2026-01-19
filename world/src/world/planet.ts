@@ -11,6 +11,19 @@ export const PLAYER_HEIGHT = 0.3;
 export const ORBIT_RADIUS = PLANET_RADIUS + PLAYER_HEIGHT;
 
 // ---------------------------------------------------------------------------
+// Textures
+// ---------------------------------------------------------------------------
+
+const EARTH_DAYMAP_URL = new URL('../assets/earth_daymap_2k.jpg', import.meta.url).toString();
+const EARTH_NORMAL_URL = new URL('../assets/earth_normal_2k.jpg', import.meta.url).toString();
+const EARTH_SPECULAR_URL = new URL('../assets/earth_specular_2k.jpg', import.meta.url).toString();
+const EARTH_HEIGHT_URL = new URL(
+  '../assets/earth_bump_roughness_clouds_4k.jpg',
+  import.meta.url
+).toString();
+const EARTH_CLOUDS_URL = new URL('../assets/earth_clouds_1k.png', import.meta.url).toString();
+
+// ---------------------------------------------------------------------------
 // Math: spherical “gravity” and orientation
 //
 // - Gravity: “down” = direction from player to planet center = -normal.
@@ -114,14 +127,63 @@ export function getTangentBasis(
 }
 
 /**
- * Creates the planet mesh (sphere at origin). Used by main.
- * Phase 3: flat shading, lower segment count for a low-poly look.
+ * Creates the planet group (earth + clouds). Used by main.
  */
-export function createPlanet(): THREE.Mesh {
-  const geometry = new THREE.SphereGeometry(PLANET_RADIUS, 20, 12);
+export function createPlanet(): { group: THREE.Group; clouds: THREE.Mesh } {
+  const loader = new THREE.TextureLoader();
+
+  const dayMap = loader.load(EARTH_DAYMAP_URL);
+  dayMap.colorSpace = THREE.SRGBColorSpace;
+  dayMap.wrapS = THREE.RepeatWrapping;
+  dayMap.wrapT = THREE.RepeatWrapping;
+
+  const normalMap = loader.load(EARTH_NORMAL_URL);
+  normalMap.wrapS = THREE.RepeatWrapping;
+  normalMap.wrapT = THREE.RepeatWrapping;
+
+  const specularMap = loader.load(EARTH_SPECULAR_URL);
+  specularMap.wrapS = THREE.RepeatWrapping;
+  specularMap.wrapT = THREE.RepeatWrapping;
+
+  const heightMap = loader.load(EARTH_HEIGHT_URL);
+  heightMap.wrapS = THREE.RepeatWrapping;
+  heightMap.wrapT = THREE.RepeatWrapping;
+
+  const cloudsMap = loader.load(EARTH_CLOUDS_URL);
+  cloudsMap.colorSpace = THREE.SRGBColorSpace;
+  cloudsMap.wrapS = THREE.RepeatWrapping;
+  cloudsMap.wrapT = THREE.RepeatWrapping;
+
+  const geometry = new THREE.SphereGeometry(PLANET_RADIUS, 128, 64);
   const material = new THREE.MeshStandardMaterial({
-    color: 0x7cb87a,
-    flatShading: true,
+    map: dayMap,
+    normalMap,
+    normalScale: new THREE.Vector2(0.6, 0.6),
+    displacementMap: heightMap,
+    displacementScale: 0.2,
+    displacementBias: -0.1,
+    metalnessMap: specularMap,
+    metalness: 0.2,
+    roughness: 0.65,
   });
-  return new THREE.Mesh(geometry, material);
+
+  const earth = new THREE.Mesh(geometry, material);
+  earth.name = 'earth';
+
+  const cloudsGeometry = new THREE.SphereGeometry(PLANET_RADIUS * 1.01, 128, 64);
+  const cloudsMaterial = new THREE.MeshStandardMaterial({
+    map: cloudsMap,
+    transparent: true,
+    opacity: 0.85,
+    depthWrite: false,
+  });
+  const clouds = new THREE.Mesh(cloudsGeometry, cloudsMaterial);
+  clouds.name = 'clouds';
+  clouds.renderOrder = 1;
+
+  const group = new THREE.Group();
+  group.name = 'planet';
+  group.add(earth, clouds);
+
+  return { group, clouds };
 }

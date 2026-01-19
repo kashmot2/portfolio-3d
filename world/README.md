@@ -8,3 +8,8 @@ Vite + TypeScript + Three.js. Phases 1–4: core loop, spherical planet, fog/fla
 - `npm run lint` — type-check only
 
 See repo root `AGENT.md` and `WORKFLOW_PROMPTS.md` for the workflow.
+
+## Assets
+
+- Export Blender assets to `world/public/assets/` (recommended: `.glb`)
+- See `world/public/assets/README.md`

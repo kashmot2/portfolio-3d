@@ -67,6 +67,15 @@ This repo includes a Cursor MCP config snippet at `tools/cursor-mcp-blender.json
 
 Setup guide: `context/blender_mcp_setup.md`.
 
+### Quick install (project-local MCP config)
+
+- PowerShell (Windows):
+  - Run `tools/install-blender-mcp-config.ps1` to copy `tools/cursor-mcp-blender.json` → `.cursor/mcp.json`
+- Bash (WSL/Linux/macOS):
+  - Run `tools/install-blender-mcp-config.sh` to copy `tools/cursor-mcp-blender.json` → `.cursor/mcp.json`
+
+Then restart Cursor so it reloads MCP servers.
+
 **Production:** The `Deploy to GitHub Pages` workflow (`.github/workflows/deploy-pages.yml`) builds the world app with `--base /world/` and deploys it with the main site. No manual build needed.
 
 ---

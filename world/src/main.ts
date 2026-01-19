@@ -16,7 +16,8 @@ function main(): void {
 
   const renderer = createRenderer(canvas);
   const scene = createScene();
-  scene.add(createPlanet());
+  const { group: planet, clouds } = createPlanet();
+  scene.add(planet);
   const pickups = createPickups();
   scene.add(pickups);
   scene.add(createNpcs());
@@ -31,6 +32,7 @@ function main(): void {
     requestAnimationFrame(tick);
     const delta = Math.min((time - last) / 1000, 0.1);
     last = time;
+    clouds.rotation.y += delta * 0.03;
     controls.update(delta);
     collectedCount += updatePickups(pickups, controls.getPlayerPosition());
     if (hud) hud.textContent = `Letters: ${collectedCount}`;

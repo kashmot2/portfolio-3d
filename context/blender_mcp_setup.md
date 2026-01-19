@@ -38,9 +38,12 @@ uvx --version
 
 Cursor stores MCP configs in `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global).
 
-This repo cannot directly write `.cursor/mcp.json` from the agent environment, so copy the provided config:
+This repo cannot directly write `.cursor/mcp.json` from the agent environment, so copy the provided config (or run the helper scripts):
 
 - Copy `tools/cursor-mcp-blender.json` → `.cursor/mcp.json`
+- Or run:
+  - PowerShell (Windows): `tools/install-blender-mcp-config.ps1`
+  - Bash (WSL/Linux/macOS): `tools/install-blender-mcp-config.sh`
 
 The config runs:
 
@@ -59,6 +62,14 @@ powershell -ExecutionPolicy Bypass -c "irm https://astral.sh/uv/install.ps1 | ie
 After Cursor reloads MCP servers, you should see Blender tools available. Then try a prompt like:
 
 - “In Blender: create a cube named `TestCube` at (0,0,1), add a plane at z=0, and set a simple material color.”
+
+If you don’t see any Blender tools:
+
+- Confirm `.cursor/mcp.json` exists (project-local) or `~/.cursor/mcp.json` (global).
+- Confirm `uvx` is installed in the same environment Cursor is running MCP servers in.
+  - Windows: `powershell -ExecutionPolicy Bypass -c "uvx --version"`
+  - WSL/Linux: `uvx --version`
+- Restart Cursor after changing MCP config files.
 
 If it fails, the usual causes are:
 
