@@ -37,6 +37,8 @@ jobs:
           mkdir -p out
           cp index.html out/
           cp explore.html out/
+          cp bikini-bottom.html out/
+          cp -r models out/
           mkdir -p out/world
           cp world/dist/index.html out/world/
           cp -r world/dist/assets out/world/

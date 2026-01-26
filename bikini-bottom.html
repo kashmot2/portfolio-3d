@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bikini Bottom 3D | Alex</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0a4f6d;
+      overflow: hidden;
+    }
+    #canvas { 
+      display: block; 
+      width: 100vw; 
+      height: 100vh; 
+    }
+    .overlay {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 100;
+      color: #fff;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+    .overlay h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    .overlay p {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+    .controls {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 100;
+    }
+    .controls span {
+      background: rgba(255,255,255,0.2);
+      padding: 8px 16px;
+      border-radius: 20px;
+      color: #fff;
+      font-size: 0.9rem;
+      backdrop-filter: blur(5px);
+    }
+    .back-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 10px 20px;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 600;
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      transition: background 0.3s;
+    }
+    .back-btn:hover {
+      background: rgba(255,255,255,0.3);
+    }
+    .loading {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      font-size: 1.5rem;
+      z-index: 200;
+    }
+    .loading.hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <h1>🍍 Bikini Bottom</h1>
+    <p>Custom 3D models made with Blender</p>
+  </div>
+  
+  <a href="./" class="back-btn">← Back</a>
+  
+  <div class="controls">
+    <span>🖱️ Drag to rotate</span>
+    <span>🔍 Scroll to zoom</span>
+    <span>👆 Right-drag to pan</span>
+  </div>
+  
+  <div class="loading" id="loading">Loading models...</div>
+  
+  <canvas id="canvas"></canvas>
+  
+  <!-- Three.js from CDN -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
+  
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    
+    // Scene setup
+    const canvas = document.getElementById('canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setClearColor(0x12a4c4); // Ocean blue
+    
+    const scene = new THREE.Scene();
+    
+    // Camera
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(0, 3, 8);
+    
+    // Controls
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.minDistance = 3;
+    controls.maxDistance = 20;
+    controls.maxPolarAngle = Math.PI / 2 + 0.3; // Don't go too far below
+    
+    // Lighting
+    const ambientLight = new THREE.AmbientLight(0x87ceeb, 0.6); // Sky blue ambient
+    scene.add(ambientLight);
+    
+    const sunLight = new THREE.DirectionalLight(0xffffff, 1.2);
+    sunLight.position.set(5, 10, 5);
+    sunLight.castShadow = true;
+    scene.add(sunLight);
+    
+    const fillLight = new THREE.DirectionalLight(0x87ceeb, 0.4);
+    fillLight.position.set(-5, 3, -5);
+    scene.add(fillLight);
+    
+    // Ground plane (sand)
+    const groundGeometry = new THREE.CircleGeometry(15, 64);
+    const groundMaterial = new THREE.MeshStandardMaterial({ 
+      color: 0xf4d35e,
+      roughness: 0.9
+    });
+    const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -0.1;
+    scene.add(ground);
+    
+    // Underwater fog
+    scene.fog = new THREE.Fog(0x12a4c4, 10, 40);
+    
+    // Load models
+    const loader = new GLTFLoader();
+    const loadingEl = document.getElementById('loading');
+    let modelsLoaded = 0;
+    const totalModels = 3;
+    
+    function checkLoaded() {
+      modelsLoaded++;
+      loadingEl.textContent = `Loading models... ${modelsLoaded}/${totalModels}`;
+      if (modelsLoaded >= totalModels) {
+        loadingEl.classList.add('hidden');
+      }
+    }
+    
+    // Load Pineapple House (center-right)
+    loader.load('./models/pineapple_house.glb', (gltf) => {
+      const model = gltf.scene;
+      model.position.set(2.5, 0, 0);
+      model.scale.set(1.2, 1.2, 1.2);
+      scene.add(model);
+      checkLoaded();
+    }, undefined, (err) => {
+      console.error('Error loading pineapple:', err);
+      checkLoaded();
+    });
+    
+    // Load Squidward's House (center)
+    loader.load('./models/squidward_house.glb', (gltf) => {
+      const model = gltf.scene;
+      model.position.set(0, 0, 0);
+      model.scale.set(1.0, 1.0, 1.0);
+      scene.add(model);
+      checkLoaded();
+    }, undefined, (err) => {
+      console.error('Error loading squidward:', err);
+      checkLoaded();
+    });
+    
+    // Load Patrick's Rock (center-left)
+    loader.load('./models/patrick_rock.glb', (gltf) => {
+      const model = gltf.scene;
+      model.position.set(-2.5, 0, 0);
+      model.scale.set(1.0, 1.0, 1.0);
+      scene.add(model);
+      checkLoaded();
+    }, undefined, (err) => {
+      console.error('Error loading patrick:', err);
+      checkLoaded();
+    });
+    
+    // Bubbles
+    const bubbles = [];
+    const bubbleGeometry = new THREE.SphereGeometry(0.1, 16, 16);
+    const bubbleMaterial = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0.4,
+      roughness: 0.1
+    });
+    
+    for (let i = 0; i < 30; i++) {
+      const bubble = new THREE.Mesh(bubbleGeometry, bubbleMaterial);
+      bubble.position.set(
+        (Math.random() - 0.5) * 20,
+        Math.random() * 10 - 2,
+        (Math.random() - 0.5) * 20
+      );
+      bubble.scale.setScalar(0.3 + Math.random() * 0.7);
+      bubble.userData.speed = 0.5 + Math.random() * 1;
+      bubbles.push(bubble);
+      scene.add(bubble);
+    }
+    
+    // Animation loop
+    function animate() {
+      requestAnimationFrame(animate);
+      
+      // Animate bubbles
+      bubbles.forEach(bubble => {
+        bubble.position.y += bubble.userData.speed * 0.02;
+        if (bubble.position.y > 12) {
+          bubble.position.y = -2;
+          bubble.position.x = (Math.random() - 0.5) * 20;
+          bubble.position.z = (Math.random() - 0.5) * 20;
+        }
+      });
+      
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+    
+    // Handle resize
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
