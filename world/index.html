@@ -1,31 +1,188 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>World — 3D</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bikini Bottom 3D | Alex</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { width: 100%; height: 100%; min-height: 100vh; overflow: hidden; background: #a8c8e8; }
-    #canvas { display: block; width: 100%; height: 100%; touch-action: none; }
-    #controls-hint {
-      position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%);
-      padding: 0.4rem 0.8rem; border-radius: 6px; font: 0.85rem/1.4 sans-serif;
-      color: #fff; background: rgba(0,0,0,0.5); pointer-events: none;
-      transition: opacity 0.3s;
+    
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(180deg, #0a4f6d 0%, #12a4c4 50%, #5dd6d6 100%);
+      min-height: 100vh;
+      color: #fff;
     }
-    #controls-hint.hidden { opacity: 0; pointer-events: none; }
-    #hud {
-      position: fixed; top: 0.75rem; left: 0.75rem; font: 0.9rem/1.4 sans-serif;
-      color: rgba(255,255,255,0.9); text-shadow: 0 1px 2px rgba(0,0,0,0.6);
-      pointer-events: none;
+    
+    .header {
+      text-align: center;
+      padding: 30px 20px 20px;
+    }
+    
+    .header h1 {
+      font-size: 2.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      margin-bottom: 10px;
+    }
+    
+    .header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    
+    .viewer-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px 30px;
+    }
+    
+    .sketchfab-embed-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 aspect ratio */
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+    
+    .sketchfab-embed-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    
+    .controls-hint {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.95rem;
+      opacity: 0.8;
+    }
+    
+    .controls-hint span {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      padding: 8px 16px;
+      border-radius: 20px;
+      margin: 5px;
+    }
+    
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 24px;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+    
+    .back-link:hover {
+      background: rgba(255,255,255,0.3);
+    }
+    
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+    
+    .model-card {
+      background: rgba(255,255,255,0.1);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+    
+    .model-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .model-card .sketchfab-embed-wrapper {
+      padding-bottom: 75%;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    
+    .model-card h3 {
+      padding: 15px;
+      text-align: center;
+      font-size: 1.1rem;
     }
   </style>
 </head>
 <body>
-  <div id="hud">Letters: 0</div>
-  <div id="controls-hint">Click to lock pointer · WASD move · Mouse look · Esc to release</div>
-  <canvas id="canvas"></canvas>
-  <script type="module" src="/src/main.ts"></script>
+  <div class="header">
+    <h1>🍍 Bikini Bottom 3D</h1>
+    <p>Explore the underwater neighborhood! Drag to rotate, scroll to zoom.</p>
+  </div>
+  
+  <div class="viewer-container">
+    <!-- Main Bikini Bottom Map -->
+    <div class="sketchfab-embed-wrapper">
+      <iframe 
+        title="Bikini Bottom Map 3D Model" 
+        allow="autoplay; fullscreen; xr-spatial-tracking" 
+        src="https://sketchfab.com/models/8951fa974ac94e97b83e05ff01c92b3b/embed?autostart=1&ui_theme=dark&ui_infos=0&ui_watermark=0">
+      </iframe>
+    </div>
+    
+    <div class="controls-hint">
+      <span>🖱️ Drag to rotate</span>
+      <span>🔍 Scroll to zoom</span>
+      <span>👆 Right-click to pan</span>
+    </div>
+  </div>
+  
+  <div class="header">
+    <h2>More Models</h2>
+  </div>
+  
+  <div class="models-grid">
+    <div class="model-card">
+      <div class="sketchfab-embed-wrapper">
+        <iframe 
+          title="SpongeBob's House" 
+          allow="autoplay; fullscreen; xr-spatial-tracking" 
+          src="https://sketchfab.com/models/9b62939486ef4f85b9d211a5f442c596/embed?autostart=1&ui_theme=dark&ui_infos=0&ui_watermark=0">
+        </iframe>
+      </div>
+      <h3>🍍 SpongeBob's Pineapple</h3>
+    </div>
+    
+    <div class="model-card">
+      <div class="sketchfab-embed-wrapper">
+        <iframe 
+          title="SpongeBob Character" 
+          allow="autoplay; fullscreen; xr-spatial-tracking" 
+          src="https://sketchfab.com/models/4dc65614da13403fa45a9710b4b4d655/embed?autostart=1&ui_theme=dark&ui_infos=0&ui_watermark=0">
+        </iframe>
+      </div>
+      <h3>🧽 SpongeBob</h3>
+    </div>
+    
+    <div class="model-card">
+      <div class="sketchfab-embed-wrapper">
+        <iframe 
+          title="Battle for Bikini Bottom" 
+          allow="autoplay; fullscreen; xr-spatial-tracking" 
+          src="https://sketchfab.com/models/4babe027b3aa43a09dffdfb8da19260f/embed?autostart=1&ui_theme=dark&ui_infos=0&ui_watermark=0">
+        </iframe>
+      </div>
+      <h3>🎮 Game Scene</h3>
+    </div>
+  </div>
+  
+  <div class="header">
+    <a href="../" class="back-link">← Back to Main Site</a>
+  </div>
 </body>
 </html>

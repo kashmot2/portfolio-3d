@@ -221,6 +221,32 @@
       box-shadow: 0 4px 15px rgba(0, 100, 160, 0.4);
     }
     
+    .explore-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 14px 28px;
+      background: linear-gradient(135deg, #ffc000 0%, #ff9500 100%);
+      color: #1a3a4a;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: 0 5px 25px rgba(255, 180, 0, 0.5);
+      border: 3px solid #ffe44d;
+      transition: all 0.3s ease;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    
+    .explore-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 35px rgba(255, 180, 0, 0.6);
+    }
+    
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 5px 25px rgba(255, 180, 0, 0.5); }
+      50% { box-shadow: 0 5px 35px rgba(255, 180, 0, 0.7); }
+    }
+    
     /* Footer */
     .footer {
       text-align: left;
@@ -256,6 +282,7 @@
     <header class="header">
       <h1 class="title">Hey, I'm Alex!</h1>
       <p class="subtitle">Building cool stuff from Bikini Bottom</p>
+      <a href="explore.html" class="explore-btn">🍍 Explore in 3D →</a>
     </header>
     
     <section class="card">

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Bikini Bottom 3D | Alex</title>
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #041824 0%, #0a4f6d 30%, #12a4c4 70%, #5dd6d6 100%);
+      min-height: 100vh;
+      color: #fff;
+    }
+    
+    .header {
+      text-align: center;
+      padding: 40px 20px 30px;
+    }
+    
+    .header h1 {
+      font-family: 'Luckiest Guy', cursive;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      text-shadow: 
+        3px 3px 0 #e07000,
+        0 5px 20px rgba(0,0,0,0.3);
+      margin-bottom: 15px;
+    }
+    
+    .header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .viewer-container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px 40px;
+    }
+    
+    .main-viewer {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 
+        0 15px 50px rgba(0,0,0,0.4),
+        0 0 0 4px rgba(255,200,0,0.5);
+    }
+    
+    .main-viewer iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    
+    .controls-hint {
+      text-align: center;
+      padding: 25px;
+      font-size: 1rem;
+    }
+    
+    .controls-hint span {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      padding: 10px 18px;
+      border-radius: 25px;
+      margin: 6px;
+      backdrop-filter: blur(5px);
+    }
+    
+    .section-title {
+      text-align: center;
+      font-family: 'Luckiest Guy', cursive;
+      font-size: 2rem;
+      color: #ffe135;
+      text-shadow: 2px 2px 0 #c9a227;
+      margin: 40px 0 25px;
+    }
+    
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: 0 auto 50px;
+      padding: 0 20px;
+    }
+    
+    .model-card {
+      background: rgba(255,255,255,0.1);
+      border: 3px solid rgba(255,200,0,0.4);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+    
+    .model-card:hover {
+      transform: translateY(-8px);
+      border-color: #ffc000;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    }
+    
+    .model-card .viewer {
+      position: relative;
+      width: 100%;
+      padding-bottom: 75%;
+    }
+    
+    .model-card .viewer iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    
+    .model-card h3 {
+      padding: 18px;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      background: rgba(0,0,0,0.2);
+    }
+    
+    .back-link {
+      display: inline-block;
+      padding: 14px 30px;
+      background: linear-gradient(135deg, #ff9500 0%, #ff7000 100%);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: 0 5px 20px rgba(255,120,0,0.4);
+      transition: all 0.3s ease;
+      border: 2px solid #ffaa00;
+    }
+    
+    .back-link:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 30px rgba(255,120,0,0.5);
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+    }
+    
+    .credit {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+    
+    .credit a {
+      color: #ffe135;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>🍍 Explore Bikini Bottom</h1>
+    <p>Dive into the underwater world! Drag to rotate, scroll to zoom, and explore every corner of SpongeBob's neighborhood.</p>
+  </header>
+  
+  <div class="viewer-container">
+    <div class="main-viewer">
+      <iframe 
+        title="Bikini Bottom Map 3D Model" 
+        allow="autoplay; fullscreen; xr-spatial-tracking" 
+        src="https://sketchfab.com/models/8951fa974ac94e97b83e05ff01c92b3b/embed?autostart=1&ui_theme=dark&ui_infos=0&ui_watermark=0&ui_stop=0">
+      </iframe>
+    </div>
+    
+    <div class="controls-hint">
+      <span>🖱️ Drag to rotate</span>
+      <span>🔍 Scroll to zoom</span>
+      <span>👆 Right-click to pan</span>
+      <span>⛶ Click fullscreen for best experience</span>
+    </div>
+  </div>
+  
+  <h2 class="section-title">More to Explore</h2>
+  
+  <div class="models-grid">
+    <div class="model-card">
+      <div class="viewer">
+        <iframe 
+          title="SpongeBob's House" 
+          allow="autoplay; fullscreen; xr-spatial-tracking" 
+          src="https://sketchfab.com/models/9b62939486ef4f85b9d211a5f442c596/embed?autostart=1&ui_theme=dark&ui_infos=0&ui_watermark=0">
+        </iframe>
+      </div>
+      <h3>🍍 SpongeBob's Pineapple House</h3>
+    </div>
+    
+    <div class="model-card">
+      <div class="viewer">
+        <iframe 
+          title="SpongeBob Character" 
+          allow="autoplay; fullscreen; xr-spatial-tracking" 
+          src="https://sketchfab.com/models/4dc65614da13403fa45a9710b4b4d655/embed?autostart=1&ui_theme=dark&ui_infos=0&ui_watermark=0">
+        </iframe>
+      </div>
+      <h3>🧽 SpongeBob SquarePants</h3>
+    </div>
+    
+    <div class="model-card">
+      <div class="viewer">
+        <iframe 
+          title="Battle for Bikini Bottom Scene" 
+          allow="autoplay; fullscreen; xr-spatial-tracking" 
+          src="https://sketchfab.com/models/4babe027b3aa43a09dffdfb8da19260f/embed?autostart=1&ui_theme=dark&ui_infos=0&ui_watermark=0">
+        </iframe>
+      </div>
+      <h3>🎮 Battle for Bikini Bottom</h3>
+    </div>
+  </div>
+  
+  <footer class="footer">
+    <a href="./" class="back-link">← Back to Home</a>
+    <p class="credit">
+      3D models from <a href="https://sketchfab.com" target="_blank">Sketchfab</a> • 
+      Game assets from SpongeBob SquarePants: Battle for Bikini Bottom
+    </p>
+  </footer>
+</body>
+</html>
