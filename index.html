@@ -15,311 +15,17 @@
     }
     
     body {
-      background: linear-gradient(180deg, 
-        #1a8fb4 0%,
-        #2db8c4 30%,
-        #5dd6d6 60%,
-        #7de8dc 80%,
-        #d4e8a0 90%,
-        #f5e6a3 95%,
-        #e8d68c 100%
-      );
+      background: 
+        linear-gradient(to bottom, rgba(30, 144, 180, 0.3) 0%, transparent 30%),
+        url('https://wallpapers.com/images/hd/spongebob-aesthetic-desktop-ex9ly5wicbdzafj4.jpg');
+      background-size: cover;
+      background-position: center bottom;
       background-attachment: fixed;
+      background-repeat: no-repeat;
+      background-color: #5dd6d6;
       color: #1a3a4a;
       min-height: 100vh;
     }
-    
-    /* Bikini Bottom Scene */
-    .bikini-bottom {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 350px;
-      pointer-events: none;
-      z-index: 1;
-    }
-    
-    /* Sandy ground */
-    .ground {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 120px;
-      background: linear-gradient(180deg, #e8d68c 0%, #d4c478 50%, #c4b468 100%);
-    }
-    
-    /* Road */
-    .road {
-      position: absolute;
-      bottom: 40px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 70%;
-      max-width: 600px;
-      height: 35px;
-      background: #4a5a5a;
-      border-radius: 20px;
-    }
-    
-    .road::before {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 10%;
-      transform: translateY(-50%);
-      width: 80%;
-      height: 8px;
-      background: repeating-linear-gradient(90deg, 
-        transparent 0px, transparent 20px,
-        #6a8a6a 20px, #6a8a6a 50px,
-        transparent 50px, transparent 70px
-      );
-      border-radius: 4px;
-    }
-    
-    /* Houses container */
-    .houses {
-      position: absolute;
-      bottom: 75px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 700px;
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      padding: 0 20px;
-    }
-    
-    /* Patrick's Rock */
-    .rock {
-      width: 100px;
-      height: 80px;
-      background: radial-gradient(ellipse at 40% 30%, #b87a6a, #8a5a4a 60%, #6a4a3a);
-      border-radius: 50% 50% 45% 45%;
-      position: relative;
-      align-self: flex-end;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-    }
-    
-    .rock::before {
-      content: '';
-      position: absolute;
-      top: -20px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 4px;
-      height: 25px;
-      background: #5a4a3a;
-    }
-    
-    .rock::after {
-      content: '';
-      position: absolute;
-      top: -25px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 20px;
-      height: 15px;
-      background: #7a6a5a;
-      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-    }
-    
-    /* Squidward's Moai House */
-    .moai {
-      width: 90px;
-      height: 160px;
-      background: linear-gradient(135deg, #7a9ab0 0%, #5a7a90 50%, #4a6a80 100%);
-      border-radius: 45% 45% 20% 20%;
-      position: relative;
-      align-self: flex-end;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.35);
-    }
-    
-    /* Moai eyes (windows) */
-    .moai::before {
-      content: '';
-      position: absolute;
-      top: 35px;
-      left: 15px;
-      width: 22px;
-      height: 30px;
-      background: radial-gradient(ellipse, #2a4a5a, #1a3a4a);
-      border-radius: 50%;
-      box-shadow: 
-        38px 0 0 #2a4a5a,
-        38px 0 0 #1a3a4a;
-    }
-    
-    /* Moai nose */
-    .moai::after {
-      content: '';
-      position: absolute;
-      top: 60px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 20px;
-      height: 45px;
-      background: linear-gradient(90deg, #6a8a9a, #5a7a8a, #6a8a9a);
-      border-radius: 30% 30% 50% 50%;
-    }
-    
-    .moai-door {
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 28px;
-      height: 40px;
-      background: linear-gradient(135deg, #8a6a4a, #6a4a2a);
-      border-radius: 50% 50% 0 0;
-      z-index: 2;
-    }
-    
-    /* SpongeBob's Pineapple */
-    .pineapple-house {
-      width: 110px;
-      height: 150px;
-      position: relative;
-      align-self: flex-end;
-    }
-    
-    .pineapple-body {
-      width: 100%;
-      height: 120px;
-      background: 
-        radial-gradient(ellipse at 30% 20%, #ffaa44, transparent 30%),
-        radial-gradient(ellipse at 70% 40%, #ff9933, transparent 25%),
-        radial-gradient(ellipse at 50% 70%, #ff8822, transparent 30%),
-        linear-gradient(135deg, #ff9933 0%, #e87a22 50%, #cc6611 100%);
-      border-radius: 45% 45% 48% 48%;
-      position: relative;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.35);
-    }
-    
-    /* Pineapple texture diamonds */
-    .pineapple-body::before {
-      content: '';
-      position: absolute;
-      inset: 15px;
-      background: 
-        repeating-linear-gradient(45deg, 
-          transparent 0px, transparent 8px,
-          rgba(0,0,0,0.08) 8px, rgba(0,0,0,0.08) 10px
-        ),
-        repeating-linear-gradient(-45deg,
-          transparent 0px, transparent 8px,
-          rgba(0,0,0,0.08) 8px, rgba(0,0,0,0.08) 10px
-        );
-      border-radius: inherit;
-    }
-    
-    /* Pineapple window */
-    .pineapple-body::after {
-      content: '';
-      position: absolute;
-      top: 25px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 30px;
-      height: 30px;
-      background: radial-gradient(circle, #4a9aaa, #2a7a8a);
-      border-radius: 50%;
-      border: 4px solid #aa7722;
-    }
-    
-    .pineapple-door {
-      position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 30px;
-      height: 40px;
-      background: linear-gradient(135deg, #4a7a8a, #2a5a6a);
-      border-radius: 50% 50% 5% 5%;
-      border: 3px solid #aa7722;
-      z-index: 2;
-    }
-    
-    /* Pineapple leaves */
-    .pineapple-leaves {
-      position: absolute;
-      top: -45px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 70px;
-      height: 50px;
-    }
-    
-    .pineapple-leaves::before,
-    .pineapple-leaves::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      background: linear-gradient(to top, #3a8a3a, #2a7a2a);
-    }
-    
-    .pineapple-leaves::before {
-      left: 50%;
-      transform: translateX(-50%);
-      width: 12px;
-      height: 45px;
-      border-radius: 50% 50% 0 0;
-    }
-    
-    .pineapple-leaves::after {
-      left: 10px;
-      width: 10px;
-      height: 35px;
-      border-radius: 50% 50% 0 0;
-      transform: rotate(-20deg);
-      box-shadow: 40px 5px 0 #2a7a2a;
-    }
-    
-    /* Coral decorations */
-    .coral {
-      position: absolute;
-      bottom: 80px;
-    }
-    
-    .coral-1 {
-      left: 8%;
-      width: 40px;
-      height: 60px;
-      background: linear-gradient(to top, #cc4477, #aa3366);
-      border-radius: 50% 50% 20% 20%;
-    }
-    
-    .coral-2 {
-      right: 10%;
-      width: 35px;
-      height: 50px;
-      background: linear-gradient(to top, #8844aa, #6633aa);
-      border-radius: 40% 40% 15% 15%;
-    }
-    
-    .coral-3 {
-      left: 15%;
-      bottom: 85px;
-      width: 25px;
-      height: 35px;
-      background: linear-gradient(to top, #44aa88, #338877);
-      border-radius: 50% 50% 10% 10%;
-    }
-    
-    /* Flowers */
-    .flower {
-      position: absolute;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-    }
-    
-    .flower-1 { bottom: 95px; left: 25%; background: radial-gradient(circle, #ffee44, #ffcc22); }
-    .flower-2 { bottom: 90px; right: 22%; background: radial-gradient(circle, #ff88aa, #ff6688); }
-    .flower-3 { bottom: 100px; left: 70%; background: radial-gradient(circle, #88ccff, #66aaee); }
     
     /* Bubbles */
     .bubbles {
@@ -329,49 +35,40 @@
       top: 0;
       left: 0;
       pointer-events: none;
-      z-index: 0;
+      z-index: 1;
       overflow: hidden;
     }
     
     .bubble {
       position: absolute;
       bottom: -50px;
-      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,255,255,0.1));
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.85), rgba(255,255,255,0.15));
       border-radius: 50%;
       animation: rise 12s infinite ease-in;
     }
     
-    .bubble:nth-child(1) { width: 20px; height: 20px; left: 10%; animation-duration: 10s; animation-delay: 0s; }
-    .bubble:nth-child(2) { width: 15px; height: 15px; left: 25%; animation-duration: 8s; animation-delay: 2s; }
-    .bubble:nth-child(3) { width: 25px; height: 25px; left: 45%; animation-duration: 12s; animation-delay: 1s; }
-    .bubble:nth-child(4) { width: 12px; height: 12px; left: 60%; animation-duration: 9s; animation-delay: 3s; }
-    .bubble:nth-child(5) { width: 18px; height: 18px; left: 80%; animation-duration: 11s; animation-delay: 0.5s; }
-    .bubble:nth-child(6) { width: 22px; height: 22px; left: 90%; animation-duration: 10s; animation-delay: 4s; }
+    .bubble:nth-child(1) { width: 24px; height: 24px; left: 8%; animation-duration: 11s; animation-delay: 0s; }
+    .bubble:nth-child(2) { width: 16px; height: 16px; left: 22%; animation-duration: 9s; animation-delay: 2s; }
+    .bubble:nth-child(3) { width: 30px; height: 30px; left: 40%; animation-duration: 13s; animation-delay: 1s; }
+    .bubble:nth-child(4) { width: 14px; height: 14px; left: 55%; animation-duration: 10s; animation-delay: 3.5s; }
+    .bubble:nth-child(5) { width: 20px; height: 20px; left: 70%; animation-duration: 12s; animation-delay: 0.5s; }
+    .bubble:nth-child(6) { width: 26px; height: 26px; left: 85%; animation-duration: 11s; animation-delay: 4s; }
+    .bubble:nth-child(7) { width: 18px; height: 18px; left: 15%; animation-duration: 10s; animation-delay: 5s; }
+    .bubble:nth-child(8) { width: 22px; height: 22px; left: 62%; animation-duration: 14s; animation-delay: 2.5s; }
     
     @keyframes rise {
-      0% { bottom: -50px; opacity: 0.8; transform: translateX(0); }
-      100% { bottom: 100vh; opacity: 0; transform: translateX(20px); }
+      0% { bottom: -50px; opacity: 0.7; transform: translateX(0) scale(1); }
+      50% { opacity: 0.5; transform: translateX(15px) scale(1.05); }
+      100% { bottom: 105vh; opacity: 0; transform: translateX(-10px) scale(0.9); }
     }
-    
-    /* Cloud-flowers in sky */
-    .sky-flower {
-      position: fixed;
-      border-radius: 50%;
-      opacity: 0.6;
-      z-index: 0;
-    }
-    
-    .sky-flower-1 { top: 10%; left: 15%; width: 60px; height: 60px; background: radial-gradient(circle, #88ddff, transparent 70%); }
-    .sky-flower-2 { top: 20%; right: 20%; width: 50px; height: 50px; background: radial-gradient(circle, #aaffaa, transparent 70%); }
-    .sky-flower-3 { top: 8%; right: 40%; width: 45px; height: 45px; background: radial-gradient(circle, #ffff88, transparent 70%); }
     
     /* Main content */
     .container {
       position: relative;
       z-index: 10;
-      max-width: 650px;
+      max-width: 620px;
       margin: 0 auto;
-      padding: 40px 24px 400px;
+      padding: 50px 24px 120px;
     }
     
     /* Header */
@@ -381,73 +78,74 @@
     }
     
     .header-icon {
-      font-size: 70px;
+      font-size: 80px;
       display: inline-block;
       animation: bounce 2s ease-in-out infinite;
-      filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2));
+      filter: drop-shadow(0 8px 20px rgba(0,0,0,0.25));
     }
     
     @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
     }
     
     .title {
       font-family: 'Luckiest Guy', cursive;
-      font-size: clamp(2.2rem, 9vw, 3.5rem);
+      font-size: clamp(2.5rem, 10vw, 4rem);
       color: #fff;
       text-shadow: 
-        3px 3px 0 #1a6a8a,
-        -1px -1px 0 #1a6a8a,
-        1px -1px 0 #1a6a8a,
-        -1px 1px 0 #1a6a8a,
-        0 5px 15px rgba(0,0,0,0.3);
-      margin: 15px 0 10px;
-      letter-spacing: 2px;
+        4px 4px 0 #e8750a,
+        -2px -2px 0 #e8750a,
+        2px -2px 0 #e8750a,
+        -2px 2px 0 #e8750a,
+        0 6px 20px rgba(0,0,0,0.4);
+      margin: 20px 0 12px;
+      letter-spacing: 3px;
     }
     
     .subtitle {
-      font-size: 1.2rem;
-      color: #1a5a6a;
-      font-weight: 600;
-      text-shadow: 0 1px 3px rgba(255,255,255,0.5);
+      font-size: 1.3rem;
+      color: #fff;
+      font-weight: 700;
+      text-shadow: 
+        2px 2px 0 rgba(0,0,0,0.3),
+        0 3px 10px rgba(0,0,0,0.3);
     }
     
     /* Cards */
     .card {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(10px);
-      border: 3px solid #ffcc44;
-      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 4px solid #ffcc00;
+      border-radius: 28px;
       padding: 28px;
       margin-bottom: 24px;
       box-shadow: 
-        0 8px 30px rgba(0, 80, 100, 0.2),
-        inset 0 2px 0 rgba(255,255,255,0.8);
+        0 10px 40px rgba(0, 60, 80, 0.3),
+        0 2px 0 #e8b800 inset;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
     
     .card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-6px) scale(1.01);
       box-shadow: 
-        0 15px 40px rgba(0, 80, 100, 0.25),
-        inset 0 2px 0 rgba(255,255,255,0.8);
+        0 18px 50px rgba(0, 60, 80, 0.35),
+        0 2px 0 #e8b800 inset;
     }
     
     .card h2 {
       font-family: 'Luckiest Guy', cursive;
-      font-size: 1.7rem;
-      color: #ff8833;
-      text-shadow: 1px 1px 0 #cc6622;
+      font-size: 1.8rem;
+      color: #ff8800;
+      text-shadow: 2px 2px 0 #cc6600;
       margin-bottom: 15px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
     
     .card p {
-      font-size: 1.1rem;
-      line-height: 1.7;
+      font-size: 1.15rem;
+      line-height: 1.75;
       color: #2a4a5a;
     }
     
@@ -459,44 +157,44 @@
     }
     
     .project {
-      background: rgba(255, 200, 100, 0.15);
-      border: 2px solid rgba(255, 150, 50, 0.3);
-      border-radius: 16px;
-      padding: 18px;
+      background: linear-gradient(135deg, rgba(255, 200, 50, 0.2) 0%, rgba(255, 150, 0, 0.15) 100%);
+      border: 3px solid rgba(255, 160, 0, 0.4);
+      border-radius: 18px;
+      padding: 20px;
       transition: all 0.3s ease;
     }
     
     .project:hover {
-      background: rgba(255, 200, 100, 0.3);
-      border-color: #ff9933;
-      transform: translateX(6px);
+      background: linear-gradient(135deg, rgba(255, 200, 50, 0.35) 0%, rgba(255, 150, 0, 0.25) 100%);
+      border-color: #ff9900;
+      transform: translateX(8px);
     }
     
     .project h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
+      font-size: 1.2rem;
+      font-weight: 800;
       color: #1a4a5a;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     
     .project p {
-      font-size: 0.95rem;
+      font-size: 1rem;
       color: #4a6a7a;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     
     .project a {
-      color: #e87722;
-      font-weight: 700;
+      color: #e87700;
+      font-weight: 800;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      transition: gap 0.2s;
+      gap: 6px;
+      transition: gap 0.2s, color 0.2s;
     }
     
     .project a:hover {
-      gap: 10px;
+      gap: 12px;
       color: #cc5500;
     }
     
@@ -504,72 +202,74 @@
     .links {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 18px;
+      gap: 14px;
+      margin-top: 20px;
     }
     
     .link-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 12px 24px;
-      background: linear-gradient(135deg, #ff9933 0%, #ff7722 100%);
+      padding: 14px 28px;
+      background: linear-gradient(135deg, #ff9900 0%, #ff7700 100%);
       color: #fff;
       text-decoration: none;
       border-radius: 50px;
-      font-weight: 700;
-      font-size: 1rem;
+      font-weight: 800;
+      font-size: 1.05rem;
       transition: all 0.3s ease;
-      box-shadow: 0 4px 15px rgba(255, 120, 30, 0.4);
-      border: none;
-      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(255, 120, 0, 0.45);
+      border: 3px solid #ffaa22;
     }
     
     .link-btn:hover {
-      transform: scale(1.05) translateY(-2px);
-      box-shadow: 0 8px 25px rgba(255, 120, 30, 0.5);
+      transform: scale(1.06) translateY(-3px);
+      box-shadow: 0 10px 30px rgba(255, 120, 0, 0.55);
     }
     
     .link-btn.github {
-      background: linear-gradient(135deg, #5a7a8a 0%, #4a6a7a 100%);
-      box-shadow: 0 4px 15px rgba(90, 120, 140, 0.4);
+      background: linear-gradient(135deg, #4a6a7a 0%, #3a5a6a 100%);
+      border-color: #5a7a8a;
+      box-shadow: 0 5px 20px rgba(60, 90, 110, 0.45);
     }
     
     .link-btn.github:hover {
-      box-shadow: 0 8px 25px rgba(90, 120, 140, 0.5);
+      box-shadow: 0 10px 30px rgba(60, 90, 110, 0.55);
     }
     
     .link-btn.linkedin {
-      background: linear-gradient(135deg, #0077b5 0%, #005a8a 100%);
-      box-shadow: 0 4px 15px rgba(0, 119, 181, 0.4);
+      background: linear-gradient(135deg, #0088cc 0%, #0066aa 100%);
+      border-color: #22aaee;
+      box-shadow: 0 5px 20px rgba(0, 100, 170, 0.45);
+    }
+    
+    .link-btn.linkedin:hover {
+      box-shadow: 0 10px 30px rgba(0, 100, 170, 0.55);
     }
     
     /* Footer */
     .footer {
       text-align: center;
-      padding: 25px;
-      color: #1a5a6a;
-      font-weight: 600;
+      padding: 30px;
+      color: #fff;
+      font-weight: 700;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
     }
     
     .footer .quote {
       font-style: italic;
-      color: #ff8833;
-      margin-top: 5px;
-      font-size: 1.1rem;
+      color: #ffe44d;
+      margin-top: 8px;
+      font-size: 1.2rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
     }
     
     /* Responsive */
     @media (max-width: 600px) {
-      .houses { gap: 10px; }
-      .rock { width: 70px; height: 55px; }
-      .moai { width: 65px; height: 110px; }
-      .pineapple-house { width: 80px; height: 110px; }
-      .pineapple-body { height: 85px; }
-      .pineapple-leaves { top: -35px; width: 50px; height: 40px; }
-      .container { padding-bottom: 350px; }
-      .bikini-bottom { height: 280px; }
-      .coral-3 { display: none; }
+      .container { padding: 30px 18px 100px; }
+      .header-icon { font-size: 60px; }
+      .title { font-size: 2.3rem; }
+      .card { padding: 22px; border-radius: 22px; }
     }
   </style>
 </head>
@@ -582,48 +282,14 @@
     <div class="bubble"></div>
     <div class="bubble"></div>
     <div class="bubble"></div>
-  </div>
-  
-  <!-- Sky flowers -->
-  <div class="sky-flower sky-flower-1"></div>
-  <div class="sky-flower sky-flower-2"></div>
-  <div class="sky-flower sky-flower-3"></div>
-  
-  <!-- Bikini Bottom Scene -->
-  <div class="bikini-bottom">
-    <!-- Coral & flowers -->
-    <div class="coral coral-1"></div>
-    <div class="coral coral-2"></div>
-    <div class="coral coral-3"></div>
-    <div class="flower flower-1"></div>
-    <div class="flower flower-2"></div>
-    <div class="flower flower-3"></div>
-    
-    <!-- Houses -->
-    <div class="houses">
-      <div class="rock"></div>
-      <div class="moai">
-        <div class="moai-door"></div>
-      </div>
-      <div class="pineapple-house">
-        <div class="pineapple-leaves"></div>
-        <div class="pineapple-body">
-          <div class="pineapple-door"></div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- Road -->
-    <div class="road"></div>
-    
-    <!-- Ground -->
-    <div class="ground"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
   </div>
   
   <!-- Main content -->
   <div class="container">
     <header class="header">
-      <div class="header-icon">🧽</div>
+      <div class="header-icon">🍍</div>
       <h1 class="title">Hey, I'm Alex!</h1>
       <p class="subtitle">Building cool stuff from the depths ✨</p>
     </header>
