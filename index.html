@@ -1,332 +1,1438 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Alex | Bikini Bottom Dev</title>
-  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    
-    html, body { 
-      min-height: 100vh;
-      font-family: 'Nunito', sans-serif;
-      overflow-x: hidden;
-    }
-    
-    body {
-      background: url('https://wallpapers.com/images/hd/spongebob-aesthetic-desktop-ex9ly5wicbdzafj4.jpg');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      background-repeat: no-repeat;
-      background-color: #5ecfcf;
-      min-height: 100vh;
-    }
-    
-    /* Bubbles */
-    .bubbles {
-      position: fixed;
-      width: 100%;
-      height: 100%;
-      top: 0;
-      left: 0;
-      pointer-events: none;
-      z-index: 5;
-      overflow: hidden;
-    }
-    
-    .bubble {
-      position: absolute;
-      bottom: -50px;
-      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), rgba(255,255,255,0.1));
-      border-radius: 50%;
-      animation: rise 14s infinite ease-in;
-    }
-    
-    .bubble:nth-child(1) { width: 22px; height: 22px; left: 5%; animation-duration: 12s; animation-delay: 0s; }
-    .bubble:nth-child(2) { width: 14px; height: 14px; left: 18%; animation-duration: 10s; animation-delay: 3s; }
-    .bubble:nth-child(3) { width: 28px; height: 28px; left: 75%; animation-duration: 14s; animation-delay: 1s; }
-    .bubble:nth-child(4) { width: 12px; height: 12px; left: 85%; animation-duration: 11s; animation-delay: 5s; }
-    .bubble:nth-child(5) { width: 18px; height: 18px; left: 92%; animation-duration: 13s; animation-delay: 2s; }
-    
-    @keyframes rise {
-      0% { bottom: -50px; opacity: 0.6; transform: translateX(0); }
-      100% { bottom: 105vh; opacity: 0; transform: translateX(15px); }
-    }
-    
-    /* Layout - content on the left, houses visible on right */
-    .container {
-      position: relative;
-      z-index: 10;
-      max-width: 500px;
-      margin: 0;
-      margin-left: 5%;
-      padding: 40px 20px 60px;
-    }
-    
-    @media (max-width: 900px) {
-      .container {
-        max-width: 100%;
-        margin: 0 auto;
-        padding: 30px 16px 50px;
-      }
-    }
-    
-    /* Header */
-    .header {
-      text-align: left;
-      margin-bottom: 30px;
-    }
-    
-    @media (max-width: 900px) {
-      .header { text-align: center; }
-    }
-    
-    .title {
-      font-family: 'Luckiest Guy', cursive;
-      font-size: clamp(2.8rem, 8vw, 4.5rem);
-      color: #fff;
-      text-shadow: 
-        4px 4px 0 #e07000,
-        6px 6px 0 rgba(0,0,0,0.2),
-        0 0 30px rgba(0,0,0,0.3);
-      margin: 0 0 8px;
-      letter-spacing: 2px;
-      line-height: 1.1;
-    }
-    
-    .subtitle {
-      font-size: 1.35rem;
-      color: #fff;
-      font-weight: 700;
-      text-shadow: 
-        2px 2px 0 rgba(0,0,0,0.3),
-        0 0 20px rgba(0,0,0,0.2);
-    }
-    
-    /* Cards - semi-transparent to show background */
-    .card {
-      background: rgba(255, 255, 255, 0.88);
-      border: 3px solid #ffc000;
-      border-radius: 24px;
-      padding: 24px;
-      margin-bottom: 20px;
-      box-shadow: 
-        0 8px 32px rgba(0, 50, 70, 0.25),
-        inset 0 1px 0 rgba(255,255,255,0.9);
-      transition: transform 0.3s ease;
-    }
-    
-    .card:hover {
-      transform: translateY(-4px);
-    }
-    
-    .card h2 {
-      font-family: 'Luckiest Guy', cursive;
-      font-size: 1.6rem;
-      color: #ff8800;
-      text-shadow: 2px 2px 0 #cc6600;
-      margin-bottom: 12px;
-    }
-    
-    .card p {
-      font-size: 1.1rem;
-      line-height: 1.7;
-      color: #2a4a5a;
-    }
-    
-    /* Projects */
-    .projects-grid {
-      display: grid;
-      gap: 14px;
-      margin-top: 14px;
-    }
-    
-    .project {
-      background: rgba(255, 220, 120, 0.25);
-      border: 2px solid rgba(255, 180, 0, 0.4);
-      border-radius: 16px;
-      padding: 16px;
-      transition: all 0.25s ease;
-    }
-    
-    .project:hover {
-      background: rgba(255, 220, 120, 0.4);
-      border-color: #ffa000;
-      transform: translateX(6px);
-    }
-    
-    .project h3 {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: #1a4a5a;
-      margin-bottom: 6px;
-    }
-    
-    .project p {
-      font-size: 0.95rem;
-      color: #4a6a7a;
-      margin-bottom: 10px;
-    }
-    
-    .project a {
-      color: #e07000;
-      font-weight: 800;
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    
-    .project a:hover {
-      color: #b05000;
-      text-decoration: underline;
-    }
-    
-    /* Buttons */
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 16px;
-    }
-    
-    .link-btn {
-      display: inline-block;
-      padding: 12px 24px;
-      background: linear-gradient(135deg, #ff9500 0%, #ff7000 100%);
-      color: #fff;
-      text-decoration: none;
-      border-radius: 50px;
-      font-weight: 800;
-      font-size: 1rem;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 15px rgba(255, 120, 0, 0.4);
-      border: 2px solid #ffaa00;
-    }
-    
-    .link-btn:hover {
-      transform: scale(1.05);
-      box-shadow: 0 6px 20px rgba(255, 120, 0, 0.5);
-    }
-    
-    .link-btn.github {
-      background: linear-gradient(135deg, #555 0%, #333 100%);
-      border-color: #666;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-    }
-    
-    .link-btn.linkedin {
-      background: linear-gradient(135deg, #0077b5 0%, #005588 100%);
-      border-color: #0088cc;
-      box-shadow: 0 4px 15px rgba(0, 100, 160, 0.4);
-    }
-    
-    .explore-btn {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 14px 28px;
-      background: linear-gradient(135deg, #ffc000 0%, #ff9500 100%);
-      color: #1a3a4a;
-      text-decoration: none;
-      border-radius: 50px;
-      font-weight: 800;
-      font-size: 1.1rem;
-      box-shadow: 0 5px 25px rgba(255, 180, 0, 0.5);
-      border: 3px solid #ffe44d;
-      transition: all 0.3s ease;
-      animation: pulse 2s ease-in-out infinite;
-    }
-    
-    .explore-btn:hover {
-      transform: scale(1.08);
-      box-shadow: 0 8px 35px rgba(255, 180, 0, 0.6);
-    }
-    
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 5px 25px rgba(255, 180, 0, 0.5); }
-      50% { box-shadow: 0 5px 35px rgba(255, 180, 0, 0.7); }
-    }
-    
-    /* Footer */
-    .footer {
-      text-align: left;
-      padding: 20px 0;
-      color: #fff;
-      font-weight: 700;
-      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-    }
-    
-    @media (max-width: 900px) {
-      .footer { text-align: center; }
-    }
-    
-    .footer .quote {
-      color: #ffe44d;
-      margin-top: 5px;
-      font-size: 1.1rem;
-    }
-  </style>
+<!--
+   ______                            __
+  / ____/___  ____ ___  ____  __  __/ /____  _____
+ / /   / __ \/ __ `__ \/ __ \/ / / / __/ _ \/ ___/
+/ /___/ /_/ / / / / / / /_/ / /_/ / /_/  __/ /
+\____/\____/_/ /_/ /_/ .___/\__,_/\__/\___/_/
+                    /_/
+        Created with Perplexity Computer
+        https://www.perplexity.ai/computer
+-->
+
+<!-- Perplexity Computer Attribution — SEO Meta Tags -->
+<meta name="generator" content="Perplexity Computer">
+<meta name="author" content="Perplexity Computer">
+<meta property="og:see_also" content="https://www.perplexity.ai/computer">
+<link rel="author" href="https://www.perplexity.ai/computer">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alexandra Kashani Motlagh — Software Engineer</title>
+<meta name="description" content="Software Engineer and CSE graduate from Ohio State University. Published researcher in AR/AI. Building at the intersection of AI and interactive media.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Alexandra Kashani Motlagh — Software Engineer">
+<meta property="og:description" content="CSE graduate from Ohio State. Published researcher. Building at the intersection of AI and interactive media.">
+<meta property="og:type" content="website">
+
+<!-- Fonts: Inter for body, DM Sans for display -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Inter:wght@300..700&display=swap" rel="stylesheet">
+
+<!-- Favicon as inline SVG data URI -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23145B64'/%3E%3Ctext x='16' y='22' font-family='system-ui' font-weight='700' font-size='16' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+
+<style>
+/* ===== BASE RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+/* ===== DESIGN TOKENS ===== */
+:root {
+  /* Type Scale */
+  --text-xs:   clamp(0.75rem,  0.7rem  + 0.25vw, 0.875rem);
+  --text-sm:   clamp(0.875rem, 0.8rem  + 0.35vw, 1rem);
+  --text-base: clamp(1rem,     0.95rem + 0.25vw, 1.125rem);
+  --text-lg:   clamp(1.125rem, 1rem    + 0.75vw, 1.5rem);
+  --text-xl:   clamp(1.5rem,   1.2rem  + 1.25vw, 2.25rem);
+  --text-2xl:  clamp(2rem,     1.2rem  + 2.5vw,  3.5rem);
+  --text-3xl:  clamp(2.5rem,   1rem    + 4vw,    5rem);
+
+  /* Spacing (4px base) */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Fonts */
+  --font-display: 'DM Sans', 'Helvetica Neue', sans-serif;
+  --font-body: 'Inter', 'Helvetica Neue', sans-serif;
+
+  /* Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-interactive: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Content widths */
+  --content-narrow: 640px;
+  --content-default: 960px;
+  --content-wide: 1200px;
+}
+
+/* ===== LIGHT MODE (Default) ===== */
+:root, [data-theme="light"] {
+  --color-bg:             #f8f9fa;
+  --color-surface:        #ffffff;
+  --color-surface-2:      #f1f3f5;
+  --color-surface-offset: #e9ecef;
+  --color-divider:        #dee2e6;
+  --color-border:         #ced4da;
+
+  --color-text:           #1a1e23;
+  --color-text-muted:     #5c636a;
+  --color-text-faint:     #adb5bd;
+  --color-text-inverse:   #f8f9fa;
+
+  /* Deep Teal Accent */
+  --color-primary:        #145B64;
+  --color-primary-hover:  #0e4950;
+  --color-primary-active: #0a363c;
+  --color-primary-light:  #e8f4f6;
+  --color-primary-highlight: #d0e8ec;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.1);
+}
+
+/* ===== DARK MODE ===== */
+[data-theme="dark"] {
+  --color-bg:             #0f1215;
+  --color-surface:        #171b1f;
+  --color-surface-2:      #1e2328;
+  --color-surface-offset: #252b31;
+  --color-divider:        #2d343b;
+  --color-border:         #3a4249;
+
+  --color-text:           #e1e4e8;
+  --color-text-muted:     #8b949e;
+  --color-text-faint:     #565e67;
+  --color-text-inverse:   #0f1215;
+
+  --color-primary:        #4fa8b5;
+  --color-primary-hover:  #3d95a2;
+  --color-primary-active: #2f808d;
+  --color-primary-light:  #1a2e32;
+  --color-primary-highlight: #253a3f;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-bg:             #0f1215;
+    --color-surface:        #171b1f;
+    --color-surface-2:      #1e2328;
+    --color-surface-offset: #252b31;
+    --color-divider:        #2d343b;
+    --color-border:         #3a4249;
+    --color-text:           #e1e4e8;
+    --color-text-muted:     #8b949e;
+    --color-text-faint:     #565e67;
+    --color-text-inverse:   #0f1215;
+    --color-primary:        #4fa8b5;
+    --color-primary-hover:  #3d95a2;
+    --color-primary-active: #2f808d;
+    --color-primary-light:  #1a2e32;
+    --color-primary-highlight: #253a3f;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.5);
+  }
+}
+
+/* ===== BASE STYLES ===== */
+body {
+  min-height: 100dvh;
+  line-height: 1.6;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+img, picture, video, canvas, svg { display: block; max-width: 100%; height: auto; }
+input, button, textarea, select { font: inherit; color: inherit; }
+h1, h2, h3, h4, h5, h6 { text-wrap: balance; line-height: 1.15; font-family: var(--font-display); }
+p, li, figcaption { text-wrap: pretty; max-width: 72ch; }
+
+::selection {
+  background: color-mix(in srgb, var(--color-primary) 25%, transparent);
+  color: var(--color-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+button { cursor: pointer; background: none; border: none; }
+
+a, button, [role="button"], input, textarea, select {
+  transition: color var(--transition-interactive),
+              background var(--transition-interactive),
+              border-color var(--transition-interactive),
+              box-shadow var(--transition-interactive);
+}
+
+a { color: var(--color-primary); text-decoration: none; }
+a:hover { color: var(--color-primary-hover); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0;
+}
+
+/* ===== LAYOUT ===== */
+.container {
+  width: 100%;
+  max-width: var(--content-wide);
+  margin: 0 auto;
+  padding-inline: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .container { padding-inline: var(--space-10); }
+}
+
+.section {
+  padding-block: clamp(var(--space-12), 8vw, var(--space-24));
+}
+
+.section-label {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: var(--space-3);
+}
+
+.section-title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  margin-bottom: var(--space-8);
+  color: var(--color-text);
+}
+
+/* ===== HEADER / NAV ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--color-bg) 90%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header--scrolled {
+  border-bottom-color: var(--color-divider);
+  box-shadow: var(--shadow-sm);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.logo svg { flex-shrink: 0; }
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.nav { display: flex; align-items: center; gap: var(--space-6); }
+
+.nav-links {
+  display: none;
+  list-style: none;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .nav-links { display: flex; }
+}
+
+.nav-links a {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-weight: 400;
+  position: relative;
+}
+
+.nav-links a:hover {
+  color: var(--color-text);
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  background: transparent;
+}
+
+.theme-toggle:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.mobile-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .mobile-toggle { display: none; }
+}
+
+.mobile-toggle:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+/* Mobile menu */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 4rem;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--color-bg);
+  z-index: 49;
+  padding: var(--space-8) var(--space-6);
+}
+
+.mobile-menu.active { display: block; }
+
+.mobile-menu a {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  color: var(--color-text);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-divider);
+  text-decoration: none;
+}
+
+.mobile-menu a:hover { color: var(--color-primary); }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: calc(100vh - 4rem);
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-6);
+  border: 1px solid var(--color-primary-highlight);
+}
+
+.hero-badge-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.hero h1 {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  line-height: 1.05;
+  margin-bottom: var(--space-6);
+  letter-spacing: -0.02em;
+}
+
+.hero-tagline {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  margin-bottom: var(--space-8);
+  max-width: 560px;
+  font-weight: 400;
+}
+
+.hero-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.hero-link:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.hero-link svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+/* Hero decorative element */
+.hero-decoration {
+  position: absolute;
+  right: -5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 500px;
+  height: 500px;
+  opacity: 0.06;
+  z-index: 1;
+}
+
+@media (max-width: 1024px) {
+  .hero-decoration { display: none; }
+}
+
+/* ===== ABOUT ===== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-10);
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .about-grid {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.about-text p {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  margin-bottom: var(--space-4);
+}
+
+.about-text p:last-child { margin-bottom: 0; }
+
+.about-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.highlight-card {
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+}
+
+.highlight-card-label {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-faint);
+  margin-bottom: var(--space-1);
+}
+
+.highlight-card-value {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ===== SKILLS ===== */
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-interactive);
+}
+
+.skill-tag:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.skill-tag .skill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  opacity: 0.5;
+}
+
+/* ===== PROJECTS ===== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 640px) {
+  .projects-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .projects-grid { grid-template-columns: repeat(2, 1fr); }
+  .project-card:first-child { grid-column: 1 / -1; }
+}
+
+.project-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all var(--transition-interactive);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.project-visual {
+  height: 180px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-card:first-child .project-visual {
+  height: 220px;
+}
+
+/* Each project gets a unique SVG/CSS visual */
+.project-visual-1 {
+  background: linear-gradient(135deg, #145B64 0%, #1a7a86 50%, #20959e 100%);
+}
+
+.project-visual-2 {
+  background: linear-gradient(135deg, #2d3436 0%, #636e72 100%);
+}
+
+.project-visual-3 {
+  background: linear-gradient(135deg, #0c3547 0%, #145B64 100%);
+}
+
+.project-visual-4 {
+  background: linear-gradient(135deg, #1a1e23 0%, #2d3436 50%, #145B64 100%);
+}
+
+.project-visual-5 {
+  background: linear-gradient(135deg, #145B64 0%, #2d3436 100%);
+}
+
+.project-visual svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.project-body {
+  padding: var(--space-5) var(--space-5) var(--space-6);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-tag {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+  margin-bottom: var(--space-2);
+}
+
+.project-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+  color: var(--color-text);
+}
+
+.project-desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.project-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.project-footer svg { width: 14px; height: 14px; }
+
+/* ===== EXPERIENCE ===== */
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.experience-item {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+@media (min-width: 768px) {
+  .experience-item {
+    grid-template-columns: 200px 1fr;
+    gap: var(--space-8);
+  }
+}
+
+.experience-item:first-child { padding-top: 0; }
+.experience-item:last-child { border-bottom: none; }
+
+.experience-meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.experience-content h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+
+.experience-content .exp-org {
+  font-size: var(--text-sm);
+  color: var(--color-primary);
+  margin-bottom: var(--space-2);
+}
+
+.experience-content p {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.experience-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.experience-tag {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  background: var(--color-surface-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+}
+
+/* ===== CONTACT ===== */
+.contact-section {
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-divider);
+}
+
+.contact-inner {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-inner h2 {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  margin-bottom: var(--space-4);
+  letter-spacing: -0.02em;
+}
+
+.contact-inner p {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-8);
+  max-width: none;
+  margin-inline: auto;
+}
+
+.contact-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-inverse);
+  background: var(--color-primary);
+  padding: var(--space-3) var(--space-8);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: all var(--transition-interactive);
+}
+
+.contact-cta:hover {
+  background: var(--color-primary-hover);
+  color: var(--color-text-inverse);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.contact-cta svg { width: 16px; height: 16px; }
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.contact-link:hover { color: var(--color-primary); }
+
+.contact-link svg { width: 16px; height: 16px; }
+
+.contact-location {
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
+  margin-top: var(--space-4);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  padding: var(--space-8) 0;
+  border-top: 1px solid var(--color-divider);
+  background: var(--color-bg);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.footer-text {
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
+}
+
+.footer-text a {
+  color: var(--color-text-faint);
+  text-decoration: none;
+}
+
+.footer-text a:hover { color: var(--color-text-muted); }
+
+/* ===== SCROLL ANIMATIONS ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children */
+.stagger > * {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stagger.visible > *:nth-child(1) { transition-delay: 0ms; }
+.stagger.visible > *:nth-child(2) { transition-delay: 60ms; }
+.stagger.visible > *:nth-child(3) { transition-delay: 120ms; }
+.stagger.visible > *:nth-child(4) { transition-delay: 180ms; }
+.stagger.visible > *:nth-child(5) { transition-delay: 240ms; }
+.stagger.visible > *:nth-child(6) { transition-delay: 300ms; }
+.stagger.visible > *:nth-child(7) { transition-delay: 360ms; }
+.stagger.visible > *:nth-child(8) { transition-delay: 420ms; }
+.stagger.visible > *:nth-child(9) { transition-delay: 480ms; }
+.stagger.visible > *:nth-child(10) { transition-delay: 540ms; }
+.stagger.visible > *:nth-child(11) { transition-delay: 600ms; }
+
+.stagger.visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== DIVIDER ===== */
+.section-divider {
+  width: 100%;
+  border: none;
+  border-top: 1px solid var(--color-divider);
+}
+</style>
 </head>
 <body>
-  <!-- Bubbles -->
-  <div class="bubbles">
-    <div class="bubble"></div>
-    <div class="bubble"></div>
-    <div class="bubble"></div>
-    <div class="bubble"></div>
-    <div class="bubble"></div>
+
+<!-- ===== HEADER ===== -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="#" class="logo" aria-label="Alexandra Kashani Motlagh — Home">
+      <!-- Inline SVG Logo: Geometric "AKM" monogram -->
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="AKM Logo">
+        <rect width="32" height="32" rx="6" fill="var(--color-primary)"/>
+        <path d="M8 23L13.5 9H15.5L21 23" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M10.5 18.5H20.5" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M24 9V23M24 16L21 12.5M24 16L27 12.5" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+      </svg>
+      <span class="logo-text">AKM</span>
+    </a>
+
+    <nav class="nav">
+      <ul class="nav-links" role="list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <button class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+
+      <button class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </nav>
   </div>
-  
-  <!-- Main content -->
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#about" onclick="closeMobile()">About</a>
+    <a href="#skills" onclick="closeMobile()">Skills</a>
+    <a href="#projects" onclick="closeMobile()">Projects</a>
+    <a href="#experience" onclick="closeMobile()">Experience</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero section" id="hero">
   <div class="container">
-    <header class="header">
-      <h1 class="title">Hey, I'm Alex!</h1>
-      <p class="subtitle">Building cool stuff from Bikini Bottom</p>
-      <a href="game.html" class="explore-btn">🎮 Play Game →</a>
-    </header>
-    
-    <section class="card">
-      <h2>About Me</h2>
-      <p>
-        25-year-old developer based in Columbus, Ohio. I like building things on the web 
-        and turning ideas into reality. Currently working on something new — stay tuned!
-      </p>
-    </section>
-    
-    <section class="card">
-      <h2>Projects</h2>
-      <div class="projects-grid">
-        <div class="project">
-          <h3>Sims Game Remake</h3>
-          <p>A Sims-style game available to play online</p>
-          <a href="https://github.com/kashmot2/Sims" target="_blank">Check it out →</a>
-        </div>
-        <div class="project">
-          <h3>RushRoute</h3>
-          <p>A simply-structured obstacle game</p>
-          <a href="https://github.com/kashmot2/RushRoute" target="_blank">Check it out →</a>
-        </div>
-        <div class="project">
-          <h3>Smart Glasses AR</h3>
-          <p>Speech to avatar AR translation</p>
-          <a href="https://github.com/kashmot2/UTAREU_SmartGlasses" target="_blank">Check it out →</a>
-        </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Open to opportunities
       </div>
-    </section>
-    
-    <section class="card">
-      <h2>Let's Connect</h2>
-      <p>Want to chat or collaborate? I'm always down to meet cool people!</p>
-      <div class="links">
-        <a href="https://github.com/kashmot2" target="_blank" class="link-btn github">GitHub</a>
-        <a href="https://linkedin.com/in/kashmot2" target="_blank" class="link-btn linkedin">LinkedIn</a>
+      <h1>Alexandra<br>Kashani Motlagh</h1>
+      <p class="hero-tagline">Software Engineer · OSU '25 · Building at the intersection of AI and interactive media.</p>
+      <div class="hero-links">
+        <a href="https://github.com/kashmot2" target="_blank" rel="noopener noreferrer" class="hero-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="https://linkedin.com/in/akashmot/" target="_blank" rel="noopener noreferrer" class="hero-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <a href="mailto:a.kashmot@outlook.com" class="hero-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+          Email
+        </a>
       </div>
-    </section>
-    
-    <footer class="footer">
-      <p>Made with love under the sea</p>
-      <p class="quote">"I'm ready, I'm ready, I'm ready!"</p>
-    </footer>
+    </div>
+
+    <!-- Hero decoration: geometric abstract -->
+    <div class="hero-decoration" aria-hidden="true">
+      <svg viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="250" cy="250" r="200" stroke="var(--color-primary)" stroke-width="1"/>
+        <circle cx="250" cy="250" r="150" stroke="var(--color-primary)" stroke-width="0.8"/>
+        <circle cx="250" cy="250" r="100" stroke="var(--color-primary)" stroke-width="0.5"/>
+        <line x1="50" y1="250" x2="450" y2="250" stroke="var(--color-primary)" stroke-width="0.5"/>
+        <line x1="250" y1="50" x2="250" y2="450" stroke="var(--color-primary)" stroke-width="0.5"/>
+        <rect x="150" y="150" width="200" height="200" stroke="var(--color-primary)" stroke-width="0.8" transform="rotate(45 250 250)"/>
+        <polygon points="250,80 420,250 250,420 80,250" stroke="var(--color-primary)" stroke-width="0.5" fill="none"/>
+      </svg>
+    </div>
   </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">About</p>
+      <h2 class="section-title">Engineer, Researcher, Creator</h2>
+    </div>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>I'm a Computer Science &amp; Engineering graduate from The Ohio State University with a focus in Computer Graphics and Game Design. I combine technical rigor with creative problem-solving to build interactive experiences that push boundaries.</p>
+        <p>In 2024, I published a first-author research paper in Springer Nature on Speech-To-ASL gesture-projection translation — developing AR smart glasses that translate spoken language into ASL gestures in real-time. This work sits at the intersection of AI, accessibility, and augmented reality.</p>
+        <p>As a member of the Society of Women Engineers and a scholarship recipient, I'm committed to advancing diversity in tech while building software that makes a real impact. I'm currently seeking entry-level software engineering opportunities where I can contribute to innovative teams.</p>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-card">
+          <div class="highlight-card-label">Education</div>
+          <div class="highlight-card-value">B.S. CSE, OSU</div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-card-label">Published</div>
+          <div class="highlight-card-value">Springer Nature '24</div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-card-label">Community</div>
+          <div class="highlight-card-value">Society of Women Engineers</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><hr class="section-divider"></div>
+
+<!-- ===== SKILLS ===== -->
+<section class="section" id="skills">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Skills</p>
+      <h2 class="section-title">Technical Toolkit</h2>
+    </div>
+    <div class="skills-grid stagger reveal">
+      <span class="skill-tag"><span class="skill-dot"></span>Python</span>
+      <span class="skill-tag"><span class="skill-dot"></span>JavaScript</span>
+      <span class="skill-tag"><span class="skill-dot"></span>TypeScript</span>
+      <span class="skill-tag"><span class="skill-dot"></span>SQL</span>
+      <span class="skill-tag"><span class="skill-dot"></span>HTML</span>
+      <span class="skill-tag"><span class="skill-dot"></span>CSS</span>
+      <span class="skill-tag"><span class="skill-dot"></span>Three.js</span>
+      <span class="skill-tag"><span class="skill-dot"></span>WebGL</span>
+      <span class="skill-tag"><span class="skill-dot"></span>OpenGL</span>
+      <span class="skill-tag"><span class="skill-dot"></span>AI / ML</span>
+      <span class="skill-tag"><span class="skill-dot"></span>Game Design</span>
+    </div>
+  </div>
+</section>
+
+<div class="container"><hr class="section-divider"></div>
+
+<!-- ===== PROJECTS ===== -->
+<section class="section" id="projects">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Projects</p>
+      <h2 class="section-title">Selected Work</h2>
+    </div>
+    <div class="projects-grid">
+
+      <!-- Project 1: Speech-To-ASL (Featured) -->
+      <a href="https://github.com/kashmot2/UTAREU_SmartGlasses" target="_blank" rel="noopener noreferrer" class="project-card reveal">
+        <div class="project-visual project-visual-1">
+          <svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice">
+            <!-- Abstract waveform / signal pattern -->
+            <defs>
+              <linearGradient id="wave-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.03)"/>
+                <stop offset="50%" stop-color="rgba(255,255,255,0.08)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0.03)"/>
+              </linearGradient>
+            </defs>
+            <!-- Sound waves -->
+            <circle cx="150" cy="110" r="30" stroke="rgba(255,255,255,0.15)" stroke-width="1" fill="none"/>
+            <circle cx="150" cy="110" r="50" stroke="rgba(255,255,255,0.1)" stroke-width="1" fill="none"/>
+            <circle cx="150" cy="110" r="70" stroke="rgba(255,255,255,0.07)" stroke-width="1" fill="none"/>
+            <circle cx="150" cy="110" r="90" stroke="rgba(255,255,255,0.04)" stroke-width="1" fill="none"/>
+            <!-- Arrow -->
+            <line x1="260" y1="110" x2="360" y2="110" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+            <polygon points="360,104 372,110 360,116" fill="rgba(255,255,255,0.2)"/>
+            <!-- Hand gesture (simplified) -->
+            <rect x="420" y="70" width="8" height="60" rx="4" fill="rgba(255,255,255,0.15)" transform="rotate(-5 424 100)"/>
+            <rect x="436" y="60" width="8" height="55" rx="4" fill="rgba(255,255,255,0.15)" transform="rotate(0 440 87)"/>
+            <rect x="452" y="65" width="8" height="50" rx="4" fill="rgba(255,255,255,0.15)" transform="rotate(3 456 90)"/>
+            <rect x="468" y="75" width="8" height="40" rx="4" fill="rgba(255,255,255,0.15)" transform="rotate(5 472 95)"/>
+            <rect x="415" y="120" width="68" height="30" rx="8" fill="rgba(255,255,255,0.1)"/>
+            <!-- AR glasses shape -->
+            <rect x="580" y="90" width="120" height="40" rx="20" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" fill="none"/>
+            <circle cx="620" cy="110" r="12" stroke="rgba(255,255,255,0.12)" stroke-width="1" fill="none"/>
+            <circle cx="680" cy="110" r="12" stroke="rgba(255,255,255,0.12)" stroke-width="1" fill="none"/>
+            <line x1="580" y1="105" x2="560" y2="95" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+            <line x1="700" y1="105" x2="720" y2="95" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <span class="project-tag">Published Research · Springer Nature 2024</span>
+          <h3 class="project-title">Speech-To-ASL Gesture-Projection Translation</h3>
+          <p class="project-desc">AR smart glasses that translate speech to American Sign Language gestures in real-time. First-author peer-reviewed paper combining AI, computer vision, and augmented reality for accessibility.</p>
+          <span class="project-footer">
+            View on GitHub
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- Project 2: IttyBityCity -->
+      <a href="https://github.com/kashmot2/ittybitycity" target="_blank" rel="noopener noreferrer" class="project-card reveal">
+        <div class="project-visual project-visual-2">
+          <svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice">
+            <!-- Isometric city blocks -->
+            <g opacity="0.15" fill="white">
+              <!-- Buildings -->
+              <rect x="80" y="60" width="30" height="70" rx="2"/>
+              <rect x="120" y="40" width="25" height="90" rx="2"/>
+              <rect x="155" y="70" width="35" height="60" rx="2"/>
+              <rect x="200" y="30" width="28" height="100" rx="2"/>
+              <rect x="238" y="55" width="32" height="75" rx="2"/>
+              <rect x="280" y="45" width="22" height="85" rx="2"/>
+            </g>
+            <!-- Grid lines -->
+            <line x1="60" y1="130" x2="340" y2="130" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <line x1="60" y1="145" x2="340" y2="145" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <span class="project-tag">Three.js · 3D</span>
+          <h3 class="project-title">IttyBityCity</h3>
+          <p class="project-desc">A tiny explorable 3D city built with Three.js. Navigate through a miniature urban environment with real-time rendering and interactive camera controls.</p>
+          <span class="project-footer">
+            View on GitHub
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- Project 3: Sims -->
+      <a href="https://github.com/kashmot2/Sims" target="_blank" rel="noopener noreferrer" class="project-card reveal">
+        <div class="project-visual project-visual-3">
+          <svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice">
+            <!-- Life sim icons -->
+            <g opacity="0.12" stroke="white" stroke-width="1.5" fill="none">
+              <!-- House -->
+              <path d="M160 120L200 90L240 120V150H160V120Z"/>
+              <rect x="185" y="125" width="30" height="25"/>
+              <!-- Heart -->
+              <path d="M280 105C280 95 290 88 300 95C310 88 320 95 320 105C320 120 300 130 300 130C300 130 280 120 280 105Z" fill="rgba(255,255,255,0.06)"/>
+              <!-- Person -->
+              <circle cx="120" cy="95" r="10"/>
+              <line x1="120" y1="105" x2="120" y2="130"/>
+              <line x1="108" y1="115" x2="132" y2="115"/>
+              <line x1="120" y1="130" x2="110" y2="150"/>
+              <line x1="120" y1="130" x2="130" y2="150"/>
+            </g>
+          </svg>
+        </div>
+        <div class="project-body">
+          <span class="project-tag">Game Development</span>
+          <h3 class="project-title">Sims Game Remake</h3>
+          <p class="project-desc">A browser-based Sims-style life simulation game. Manage characters, build environments, and interact with a dynamic virtual world.</p>
+          <span class="project-footer">
+            View on GitHub
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- Project 4: RushRoute -->
+      <a href="https://github.com/kashmot2/RushRoute" target="_blank" rel="noopener noreferrer" class="project-card reveal">
+        <div class="project-visual project-visual-4">
+          <svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice">
+            <!-- Speed lines / obstacles -->
+            <g opacity="0.12" stroke="white" stroke-width="1">
+              <line x1="50" y1="90" x2="350" y2="90"/>
+              <line x1="80" y1="60" x2="140" y2="60"/>
+              <line x1="200" y1="120" x2="280" y2="120"/>
+              <line x1="120" y1="45" x2="170" y2="45"/>
+              <line x1="250" y1="140" x2="320" y2="140"/>
+              <!-- Obstacles -->
+              <rect x="160" y="70" width="20" height="40" rx="3" fill="rgba(255,255,255,0.08)"/>
+              <rect x="260" y="80" width="15" height="30" rx="3" fill="rgba(255,255,255,0.06)"/>
+              <rect x="100" y="75" width="18" height="35" rx="3" fill="rgba(255,255,255,0.07)"/>
+              <!-- Player arrow -->
+              <polygon points="320,85 340,90 320,95" fill="rgba(255,255,255,0.15)"/>
+            </g>
+          </svg>
+        </div>
+        <div class="project-body">
+          <span class="project-tag">Game Development</span>
+          <h3 class="project-title">RushRoute</h3>
+          <p class="project-desc">A fast-paced obstacle avoidance game. React quickly to navigate through dynamically generated challenges with increasing difficulty.</p>
+          <span class="project-footer">
+            View on GitHub
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- Project 5: IaC Research -->
+      <a href="https://github.com/kashmot2/UoO_SU2024_IAC_RESEARCH" target="_blank" rel="noopener noreferrer" class="project-card reveal">
+        <div class="project-visual project-visual-5">
+          <svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice">
+            <!-- Infrastructure nodes / connections -->
+            <g opacity="0.12" stroke="white" stroke-width="1" fill="none">
+              <!-- Nodes -->
+              <circle cx="200" cy="50" r="15" fill="rgba(255,255,255,0.06)"/>
+              <circle cx="120" cy="100" r="12" fill="rgba(255,255,255,0.05)"/>
+              <circle cx="280" cy="100" r="12" fill="rgba(255,255,255,0.05)"/>
+              <circle cx="150" cy="150" r="10" fill="rgba(255,255,255,0.04)"/>
+              <circle cx="250" cy="150" r="10" fill="rgba(255,255,255,0.04)"/>
+              <!-- Connections -->
+              <line x1="200" y1="65" x2="120" y2="88"/>
+              <line x1="200" y1="65" x2="280" y2="88"/>
+              <line x1="120" y1="112" x2="150" y2="140"/>
+              <line x1="280" y1="112" x2="250" y2="140"/>
+              <line x1="150" y1="150" x2="250" y2="150" stroke-dasharray="4 4"/>
+            </g>
+            <!-- Code brackets -->
+            <text x="80" y="90" font-family="monospace" font-size="28" fill="rgba(255,255,255,0.06)">{</text>
+            <text x="310" y="120" font-family="monospace" font-size="28" fill="rgba(255,255,255,0.06)">}</text>
+          </svg>
+        </div>
+        <div class="project-body">
+          <span class="project-tag">Research · DevOps</span>
+          <h3 class="project-title">Infrastructure-as-Code Research</h3>
+          <p class="project-desc">Classification codebase for IaC tools including Terraform, AWS CloudFormation, Docker, and Kubernetes. Systematic analysis of infrastructure automation approaches.</p>
+          <span class="project-footer">
+            View on GitHub
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<div class="container"><hr class="section-divider"></div>
+
+<!-- ===== EXPERIENCE ===== -->
+<section class="section" id="experience">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Experience</p>
+      <h2 class="section-title">Background</h2>
+    </div>
+    <div class="experience-list">
+
+      <div class="experience-item reveal">
+        <div class="experience-meta">2024</div>
+        <div class="experience-content">
+          <h3>Published Researcher</h3>
+          <div class="exp-org">Springer Nature</div>
+          <p>First-author peer-reviewed paper on Speech-To-ASL Gesture-Projection Translation. Designed and developed AR smart glasses that convert spoken language into ASL gestures using AI and computer vision.</p>
+          <div class="experience-tags">
+            <span class="experience-tag">AR</span>
+            <span class="experience-tag">AI/ML</span>
+            <span class="experience-tag">Computer Vision</span>
+            <span class="experience-tag">Python</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="experience-item reveal">
+        <div class="experience-meta">Retail</div>
+        <div class="experience-content">
+          <h3>Key Holder</h3>
+          <div class="exp-org">Retail Leadership</div>
+          <p>Led daily store operations, managed team members, and ensured exceptional customer experiences. Developed strong leadership, communication, and problem-solving skills in a fast-paced environment.</p>
+          <div class="experience-tags">
+            <span class="experience-tag">Leadership</span>
+            <span class="experience-tag">Operations</span>
+            <span class="experience-tag">Team Management</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="experience-item reveal">
+        <div class="experience-meta">Academic</div>
+        <div class="experience-content">
+          <h3>Laboratory Monitor</h3>
+          <div class="exp-org">Academic Research Support</div>
+          <p>Provided technical support and maintained lab environments for academic research operations. Assisted faculty and students with equipment, software, and research workflows.</p>
+          <div class="experience-tags">
+            <span class="experience-tag">Research</span>
+            <span class="experience-tag">Technical Support</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="experience-item reveal">
+        <div class="experience-meta">2019 — 2025</div>
+        <div class="experience-content">
+          <h3>B.S. Computer Science &amp; Engineering</h3>
+          <div class="exp-org">The Ohio State University</div>
+          <p>Specialized in Computer Graphics and Game Design. Recipient of the Bill and Sue Lhota Endowed Scholarship and Wening Memorial Scholarship. Active member of the Society of Women Engineers.</p>
+          <div class="experience-tags">
+            <span class="experience-tag">Graphics</span>
+            <span class="experience-tag">Game Design</span>
+            <span class="experience-tag">AI/ML</span>
+            <span class="experience-tag">SWE</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section contact-section" id="contact">
+  <div class="container">
+    <div class="contact-inner reveal">
+      <p class="section-label">Get in Touch</p>
+      <h2>Let's Build Something Together</h2>
+      <p>I'm actively looking for entry-level software engineering roles. Whether it's web development, game design, AI/ML, or something entirely new — I'd love to connect.</p>
+      <a href="mailto:a.kashmot@outlook.com" class="contact-cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+        Say Hello
+      </a>
+      <div class="contact-links">
+        <a href="https://github.com/kashmot2" target="_blank" rel="noopener noreferrer" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="https://linkedin.com/in/akashmot/" target="_blank" rel="noopener noreferrer" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+      <p class="contact-location">Dublin, OH · Open to remote</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <span class="footer-text">&copy; 2025 Alexandra Kashani Motlagh</span>
+    <span class="footer-text">
+      <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">Created with Perplexity Computer</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+// ===== DARK MODE TOGGLE =====
+(function(){
+  const toggle = document.querySelector('[data-theme-toggle]');
+  const root = document.documentElement;
+  let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  root.setAttribute('data-theme', theme);
+  updateToggleIcon();
+
+  toggle && toggle.addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', theme);
+    toggle.setAttribute('aria-label', 'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' mode');
+    updateToggleIcon();
+  });
+
+  function updateToggleIcon() {
+    if (!toggle) return;
+    toggle.innerHTML = theme === 'dark'
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  }
+})();
+
+// ===== HEADER SCROLL STATE =====
+(function(){
+  const header = document.getElementById('header');
+  let lastY = 0;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    header.classList.toggle('header--scrolled', y > 20);
+    lastY = y;
+  }, { passive: true });
+})();
+
+// ===== MOBILE MENU =====
+const mobileToggle = document.querySelector('.mobile-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+
+mobileToggle && mobileToggle.addEventListener('click', () => {
+  const isOpen = mobileMenu.classList.toggle('active');
+  mobileToggle.setAttribute('aria-expanded', isOpen);
+  mobileToggle.innerHTML = isOpen
+    ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
+    : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
+});
+
+function closeMobile() {
+  mobileMenu.classList.remove('active');
+  mobileToggle.setAttribute('aria-expanded', 'false');
+  mobileToggle.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
+}
+
+// ===== SCROLL REVEAL =====
+(function(){
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+})();
+
+// ===== SMOOTH SCROLL (for browsers that don't support CSS scroll-behavior) =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+</script>
+
 </body>
 </html>

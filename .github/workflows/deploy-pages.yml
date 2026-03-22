@@ -36,13 +36,13 @@ jobs:
         run: |
           mkdir -p out
           cp index.html out/
-          cp explore.html out/
-          cp bikini-bottom.html out/
-          cp game.html out/
-          cp -r models out/
+          cp explore.html out/ 2>/dev/null || true
+          cp bikini-bottom.html out/ 2>/dev/null || true
+          cp game.html out/ 2>/dev/null || true
+          cp -r models out/ 2>/dev/null || true
           mkdir -p out/world
-          cp world/dist/index.html out/world/
-          cp -r world/dist/assets out/world/
+          cp world/dist/index.html out/world/ 2>/dev/null || true
+          cp -r world/dist/assets out/world/ 2>/dev/null || true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
